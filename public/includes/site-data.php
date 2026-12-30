@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const APES_FALLBACK_VERSION = 'v4.1.4';
+const APES_FALLBACK_VERSION = 'v4.2.0';
 const APES_SITE_NAME = 'Association of Protecting Exotic Species CIC';
 const APES_CIC_NUMBER = '16253848';
 const APES_CONTACT_PHONE = '01744 374 015';
@@ -2886,9 +2886,9 @@ HTML,
                 'hero_summary' => 'Track every major release for this website, including updates, fixes, compliance changes, and user-facing improvements.',
                 'hero_actions' => [
                     ['label' => 'Expand all releases', 'href' => '#release-list', 'variant' => 'primary'],
-                    ['label' => 'View current release', 'href' => '#release-v411', 'variant' => 'secondary'],
+                    ['label' => 'View current release', 'href' => '#release-v420', 'variant' => 'secondary'],
                 ],
-                'pills' => ['Current version ' . $siteVersion, 'Patch beta', 'Repository standards'],
+                'pills' => ['Current version ' . $siteVersion, 'Minor beta', 'Theme refresh'],
                 'body_html' => <<<'HTML'
 <section class="section-shell">
   <div class="release-tools">
@@ -2916,7 +2916,47 @@ HTML,
 </section>
 
 <section class="section-shell" id="release-list">
-  <details class="release-card" data-release-card data-tags="current fixed internal-only" open id="release-v414">
+  <details class="release-card" data-release-card data-tags="current added public-facing accessibility" open id="release-v420">
+    <summary>
+      <span class="release-version">v4.2.0</span>
+      <span class="release-date">2026-12-30</span>
+    </summary>
+    <div class="release-body">
+      <div class="pill-row">
+        <span class="pill pill-version">Version v4.2.0</span>
+        <span class="pill pill-status">Dev</span>
+        <span class="pill pill-type">Added</span>
+      </div>
+      <h3>Summary</h3>
+      <p>Theme refresh and contact update. The public site now uses the Gecko Guide theme with light and dark modes, and visitors contact APES through the MyAPES form, live chat, the ticket link and the retained phone numbers.</p>
+      <h3>Detailed changes</h3>
+      <ul class="clean-list">
+        <li>Shared layouts use the approved Gecko Guide theme, responsive components and a visitor-controlled light or dark theme, with light as the first-visit default.</li>
+        <li>The Gecko Guide mascot and page-aware hints sit before the footer and can be minimised for the current session.</li>
+        <li><code>/contact/</code> embeds the MyAPES contact form, offers live chat, links to Open a ticket | MyAPES Account, and lists 01744 374 015, 0300 302 0227 and 0300 302 0228.</li>
+        <li><code>/contact-centre/</code> redirects to <code>/contact/</code>. Visitor-facing email routes are removed, except retained <code>/24-7-services/</code> content and historical changelog entries.</li>
+      </ul>
+      <h3>Affected areas</h3>
+      <ul class="clean-list">
+        <li>Website: www.apes.org.uk</li>
+        <li>Page or route: shared header, footer, homepage, <code>/contact/</code>, policies, Change Log Hub and branded error pages</li>
+        <li>Public impact: refreshed theme, light and dark modes, Gecko Guide, and the MyAPES contact form</li>
+        <li>Internal impact: v4.2.0 theme refresh and MyAPES contact work</li>
+      </ul>
+      <h3>Version decision</h3>
+      <ul class="clean-list">
+        <li>Previous version: v4.1.4</li>
+        <li>New version: v4.2.0 (Beta is carried by the milestone title)</li>
+        <li>Version type: minor</li>
+      </ul>
+      <h3>Validation</h3>
+      <ul class="clean-list">
+        <li>Checks run: PHP lint, site checks, public-site validation, optional static export, and Herd preview at the secured local .test site</li>
+        <li>Rollback notes: deploy the previous tag with the Cloudron deploy workflow</li>
+      </ul>
+    </div>
+  </details>
+  <details class="release-card" data-release-card data-tags="fixed internal-only" id="release-v414">
     <summary>
       <span class="release-version">v4.1.4</span>
       <span class="release-date">2026-12-30</span>

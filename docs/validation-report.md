@@ -1,7 +1,7 @@
 # APES CIC validation report
 
 - Validation date: `2026-12-30`
-- Release: `v4.2.0` (version files stay `4.1.4` until the final release commit)
+- Release: `v4.2.0`
 - Preview: `https://apes-cic-website.test`
 
 ## Automated and scripted checks

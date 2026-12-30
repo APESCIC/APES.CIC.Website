@@ -94,6 +94,7 @@ Shipping follows Cursor's `github-milestone-completion` and `ship-gate` skills. 
 - `LocalValetDriver.php` builds redirect `Location` headers with the current request scheme, so HTTPS preview redirects stay on `https://apes-cic-website.test`.
 - Herd hands static files to nginx directly, so the `X-Content-Type-Options` and `Referrer-Policy` headers only appear on PHP responses locally. Cloudron's Apache sends them on every response.
 - Optional static exports go to `dist/static-export` only; `public/` has no checked-in `index.html` route snapshots, so PHP renders every route via `index.php`.
+- 2026-12-30: `scripts/MilestoneVersion/fields.json` no longer walks `public/volunteer/index.html`. Those checked-in snapshots were removed in v4.2.0, and the bump still sets `VERSION`, `public/VERSION` and `APES_FALLBACK_VERSION`.
 
 ## Where to find things
 

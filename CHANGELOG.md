@@ -2,6 +2,43 @@
 
 Track every major release for this website, including updates, fixes, compliance changes, and user-facing improvements.
 
+## [4.2.0] - 2026-12-30
+
+<span class="pill pill-version">Version v4.2.0</span>
+<span class="pill pill-status">Dev</span>
+<span class="pill pill-type">Added</span>
+
+### Summary
+
+Theme refresh and contact update. The public site now uses the Gecko Guide theme with light and dark modes, and visitors contact APES through the MyAPES form, live chat, the ticket link and the retained phone numbers.
+
+### Detailed changes
+
+- Shared layouts use the approved Gecko Guide theme, responsive components and a visitor-controlled light or dark theme, with light as the first-visit default (issues #14 and #16).
+- The Gecko Guide mascot and page-aware hints sit in document flow before the footer and can be minimised for the current session (issue #15).
+- `/contact/` embeds the MyAPES contact form, offers live chat, links to "Open a ticket | MyAPES Account", and lists 01744 374 015, 0300 302 0227 and 0300 302 0228 (issues #53 and #54).
+- `/contact-centre` and `/contact-centre/` 301 to `/contact/`. Visitor-facing `info@` and `legal@` routes are removed, except retained `/24-7-services/` content and historical changelog entries (issues #55 and #56).
+- Privacy, terms and cookie wording cover the MyAPES form, live chat and the stored theme preference (issue #57).
+- Site checks and the sitemap list `/contact/` and no longer list `/contact-centre/` (issue #60).
+
+### Affected areas
+
+- Website: www.apes.org.uk
+- Page or route: shared header, footer, homepage, `/contact/`, policies, Change Log Hub and branded error pages
+- Public impact: refreshed theme, light and dark modes, Gecko Guide, and the MyAPES contact form
+- Internal impact: issues #32, #36, #30, #14, #16, #53, #54, #55, #56, #15, #57, #58, #59, #60 and #17
+
+### Version decision
+
+- Previous version: v4.1.4
+- New version: v4.2.0 (Beta is carried by the milestone title)
+- Version type: minor
+
+### Validation
+
+- Checks run: PHP lint, `herd php scripts/check-site.php`, `scripts/validate-public-site.ps1`, optional static export, and Herd preview at `https://apes-cic-website.test`
+- Rollback notes: deploy the previous tag with `gh workflow run deploy-cloudron.yml -f tag=v4.1.4`.
+
 ## [4.1.4] - 2026-12-30
 
 <span class="pill pill-version">Version v4.1.4</span>

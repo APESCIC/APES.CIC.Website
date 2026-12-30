@@ -20,23 +20,24 @@ Do not publish `docs/`, root governance files, local logs or private notes. Only
 Work ships once per milestone (`.cursor/rules/version-shipping.mdc`). After the ship gate, with the release tag published:
 
 ```powershell
-deploy/cloudron/deploy.ps1 -Tag vX.Y.Z
+gh workflow run deploy-cloudron.yml -f tag=vX.Y.Z
+gh run watch
 ```
 
-The script:
+The workflow:
 
-1. checks the tag is on `main`, has a published Release, and that its `public/VERSION` matches;
+1. checks the tag is on `main` and that its `public/VERSION` matches;
 2. takes a Cloudron backup;
-3. packs `public/` at the tag with `git archive` and uploads the single archive with `cloudron push`;
-4. unpacks it beside `/app/data/public`, stops if the live site has files the tag does not (rerun with `-AllowRemovals` once they are confirmed as unwanted), then swaps the folders;
-5. checks `https://www.apes.org.uk/VERSION` serves the tag's version, and swaps the previous folder back if not.
+3. packs `public/` at the tag and uploads it;
+4. swaps the folders under `/app/data/public`;
+5. checks `https://www.apes.org.uk/VERSION` serves the tag's version.
 
-It prints the time each stage took. The previous site stays in `/app/data/public.previous` until the next deploy.
+GitHub environment `production` holds `CLOUDRON_FQDN`, `CLOUDRON_TOKEN`, `CLOUDRON_APP_ID`, `APP_URL` and `HEALTH_PATH`.
 
 After the deploy, visit the homepage, Services hub, Donate page, Contact page, Change Log Hub, policy routes, one legacy news redirect and one missing route, or run `scripts\validate-public-site.ps1 -BaseUri https://www.apes.org.uk`.
 
 ## Rollback
 
-1. Swap back to the previous folder: `cloudron exec --app cfeb1a50-eb8d-4cfd-ac84-a0606c6051ec -- sh -c 'cd /app/data && mv public public.failed && mv public.previous public'`, or deploy the previous tag with `deploy.ps1 -Tag`.
+1. Deploy the previous published tag with `gh workflow run deploy-cloudron.yml -f tag=vX.Y.Z`.
 2. If that is not enough, restore the backup the deploy took.
 3. Re-check the homepage, donate page, contact page, change-log route and policy routes.

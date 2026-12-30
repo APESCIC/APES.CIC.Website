@@ -22,4 +22,4 @@ Closes #
 
 ## Deploy
 
-After the ship gate: tag `vX.Y.Z` on the merge commit, then `deploy/cloudron/deploy.ps1 -Tag vX.Y.Z`.
+After the ship gate: tag `vX.Y.Z` on the merge commit, then `gh workflow run deploy-cloudron.yml -f tag=vX.Y.Z`.

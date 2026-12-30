@@ -23,7 +23,7 @@ Follows `.cursor/rules/version-shipping.mdc` and the `ship-gate` and `cloudron-d
    gh run watch (gh run list --workflow release.yml --limit 1 --json databaseId --jq '.[0].databaseId') --exit-status
    ```
 
-9. **Deploy.** `deploy/cloudron/deploy.ps1 -Tag vX.Y.Z` (backup, upload the tag's `public/`, swap, verify `/VERSION`, roll back on failure). Evidence: its output and `https://www.apes.org.uk/VERSION`.
+9. **Deploy.** `gh workflow run deploy-cloudron.yml -f tag=vX.Y.Z`, then `gh run watch`. Evidence: the Actions run URL and `https://www.apes.org.uk/VERSION`.
 10. **Close out.** `Close-IssueTree.ps1` per issue and `Close-Milestone.ps1`, then merge `origin/main` into `dependencies`. Post the completion message with the PR, merge commit, issues, release and deploy evidence.
 
 ## Never

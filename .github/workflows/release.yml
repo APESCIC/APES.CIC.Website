@@ -2,7 +2,7 @@ name: Release
 
 # One release per milestone. Pushing the vX.Y.Z tag on the milestone's merge commit checks the tag
 # against VERSION and main, then publishes the GitHub Release titled from the milestone, with the
-# change log section as its notes. Deploying is a separate step: deploy/cloudron/deploy.ps1 -Tag vX.Y.Z.
+# change log section as its notes. Deploying is a separate step: gh workflow run deploy-cloudron.yml -f tag=vX.Y.Z.
 
 on:
   push:
@@ -84,5 +84,5 @@ jobs:
           fi
           {
             echo "## Release $RELEASE_TITLE"
-            echo "- Deploy next: \`deploy/cloudron/deploy.ps1 -Tag $GITHUB_REF_NAME\`"
+            echo "- Deploy next: \`gh workflow run deploy-cloudron.yml -f tag=$GITHUB_REF_NAME\`"
           } >> "$GITHUB_STEP_SUMMARY"

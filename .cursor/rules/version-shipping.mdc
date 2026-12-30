@@ -35,7 +35,7 @@ This is the one rule for how work ships in this repository. Workflow slot values
 2. **Work.** Commit every issue in the milestone on the milestone branch, in small Conventional Commits with `Refs #<n>`; there are no per-issue branches. Open one draft PR into `main` after the first commit, titled `v<version>: <milestone name>`, listing `Closes #<n>` for every issue. Post the Committed comment on each issue when its work is committed (`Add-IssueUpdate.ps1`); it closes when the PR merges. Keep going until every issue is committed, or moved to a later version with Bambie's approval.
 3. **Merge.** Run `php scripts/milestone-version bump vX.Y.Z`, add the `## [X.Y.Z] - YYYY-MM-DD` entry to both change logs and the Change Log Hub, and make that the last commit, `chore: release vX.Y.Z`. `gh pr ready`, wait for `ci` to go green, then ask the ship-gate question (`ship-gate` skill). On "merge": `gh pr merge --merge`, one merge commit, never a squash or rebase.
 4. **Release.** Push one tag `vX.Y.Z` on that merge commit. `release.yml` checks it against `VERSION` and `main` and publishes the GitHub Release titled `v<version> <milestone name>`.
-5. **Deploy.** One Cloudron deploy of that tag: `deploy/cloudron/deploy.ps1 -Tag vX.Y.Z`. Evidence is its output and `https://www.apes.org.uk/VERSION` showing the tag's version.
+5. **Deploy.** One Cloudron deploy of that tag: `gh workflow run deploy-cloudron.yml -f tag=vX.Y.Z`, then `gh run watch`. Evidence is the Actions run URL and `https://www.apes.org.uk/VERSION` showing the tag's version.
 6. **Close out** with `Close-IssueTree.ps1` and `Close-Milestone.ps1`, then merge `origin/main` into `dependencies`.
 
 ## Hotfixes

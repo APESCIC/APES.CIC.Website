@@ -3,7 +3,7 @@
 - Version: `v4.1.2` (Dev is carried by the milestone title)
 - Release date: `2026-11-14`
 - Release impact: maintenance release. Local development and testing run on Laravel Herd (PHP 8.4, as on Cloudron), with `LocalValetDriver.php` applying the `public/.htaccess` rules locally; the public site is unchanged apart from the version label.
-- Operational note: preview the site in Laravel Herd with `scripts/preview.ps1`, run `scripts/validate-public-site.ps1` before staging, use `scripts/export-static-site.php` only for optional non-canonical static exports, and deploy a release tag with `deploy/cloudron/deploy.ps1 -Tag vX.Y.Z`, which uploads only `public/`.
+- Operational note: preview the site in Laravel Herd with `scripts/preview.ps1`, run `scripts/validate-public-site.ps1` before staging, use `scripts/export-static-site.php` only for optional non-canonical static exports, and deploy a release tag with `gh workflow run deploy-cloudron.yml -f tag=vX.Y.Z`, which uploads only `public/`.
 
 <p align="center">
   <a href="https://www.apes.org.uk/" target="_blank" rel="noopener noreferrer">
@@ -171,8 +171,8 @@ This repository serves the production website from `public/` as a PHP-first site
 
 ```text
 LocalValetDriver.php     # Applies public/.htaccess under Laravel Herd (local only, never deployed)
-deploy/cloudron/
-└── deploy.ps1           # Deploy a release tag to Cloudron
+.github/workflows/
+└── deploy-cloudron.yml  # Deploy a published release tag to Cloudron
 scripts/
 ├── ApesPhpTools.ps1
 ├── check-site.php       # Site checks (also run by CI)
@@ -243,7 +243,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\validate-public-si
 Work ships once per milestone (see `CONTRIBUTING.md` and `.cursor/rules/version-shipping.mdc`). After the ship gate, the release tag is deployed with:
 
 ```powershell
-deploy/cloudron/deploy.ps1 -Tag vX.Y.Z
+gh workflow run deploy-cloudron.yml -f tag=vX.Y.Z
+gh run watch
 ```
 
 `stage-cloudron-public.ps1` and `package-cloudron-public.ps1` still build a `dist/` bundle for manual review.

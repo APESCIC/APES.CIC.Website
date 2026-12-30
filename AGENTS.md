@@ -92,7 +92,6 @@ Shipping follows Cursor's `github-milestone-completion` and `ship-gate` skills. 
 - 2026-11-14: Laravel Herd Pro is the local development stack (Bambie, [#34](https://github.com/APESCIC/APES.CIC.Website/issues/34)). `public/.htaccess` stays the single source of the rules, applied locally by `LocalValetDriver.php`.
 - Herd hands static files to nginx directly, so the `X-Content-Type-Options` and `Referrer-Policy` headers only appear on PHP responses locally. Cloudron's Apache sends them on every response.
 - Optional static exports go to `dist/static-export` only; `public/` has no checked-in `index.html` route snapshots, so PHP renders every route via `index.php`.
-- `scripts/milestone-version next` still prints per-issue "Issue branch" and "PR title" lines; ignore them, as all work goes on the milestone branch ([#36](https://github.com/APESCIC/APES.CIC.Website/issues/36)).
 
 ## Where to find things
 

@@ -57,7 +57,14 @@ function Stop-Deploy([string] $Message) {
     exit 1
 }
 function Get-LiveVersion {
-    try { (Invoke-WebRequest -UseBasicParsing -TimeoutSec 15 -Headers @{ 'Cache-Control' = 'no-cache' } "https://$Domain/VERSION?deploy=$([guid]::NewGuid())").Content.Trim() }
+    try {
+        $content = (Invoke-WebRequest -UseBasicParsing -TimeoutSec 15 -Headers @{ 'Cache-Control' = 'no-cache' } "https://$Domain/VERSION?deploy=$([guid]::NewGuid())").Content
+        if ($content -is [byte[]]) {
+            $content = [System.Text.Encoding]::UTF8.GetString($content)
+        }
+
+        return ([string] $content).Trim()
+    }
     catch { '' }
 }
 

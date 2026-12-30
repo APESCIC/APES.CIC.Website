@@ -294,7 +294,7 @@ Required Cloudron LAMP checks before completion:
 10. UK GDPR, consent, retention, security, and audit implications are noted for forms or stored personal data.
 11. README, changelog, Change Log Hub, version records, generated output, and issue updates reflect the hosting impact.
 12. Local preview remains aligned with Cloudron LAMP assumptions.
-13. The changed pages have been checked in the Laravel Herd preview (`http://apes-cic-website.test`, or Browsersync on `http://localhost:3104`).
+13. The changed pages have been checked in the Laravel Herd preview (`https://apes-cic-website.test`). Browsersync on port 3104 may be used for live reload.
 14. Direct `file:///` access has been checked for browser served static pages and public assets where applicable, or a justified server required blocker has been recorded.
 
 ## Security, safety, and UK GDPR rules

@@ -1,7 +1,12 @@
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
-input:focus-visible {
-  outline: 3px solid var(--apes-alert-amber);
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.route-option:focus-visible,
+.nav-link:focus-visible,
+.mega-summary:focus-visible {
+  outline: 3px solid var(--apes-focus);
   outline-offset: 2px;
 }

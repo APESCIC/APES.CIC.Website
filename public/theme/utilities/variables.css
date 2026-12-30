@@ -16,6 +16,32 @@
   --radius-large: 1.5rem;
   --radius-medium: 1rem;
   --radius-small: 0.7rem;
+  --space-1: 0.35rem;
+  --space-2: 0.7rem;
+  --space-3: 1.05rem;
+  --space-4: 1.5rem;
+  --space-5: 2.25rem;
+  --touch-min: 2.75rem;
+  --apes-surface: rgba(255, 255, 255, 0.92);
+  --apes-surface-strong: #ffffff;
+  --apes-text: var(--apes-charcoal);
+  --apes-text-muted: #3d4d52;
+  --apes-link: var(--apes-deep-teal);
+  --apes-link-hover: var(--apes-primary-teal);
+  --apes-header-bg: rgba(247, 250, 249, 0.96);
+  --apes-focus: var(--apes-alert-amber);
+  --apes-hero-from: rgba(0, 95, 95, 0.96);
+  --apes-hero-to: rgba(0, 140, 140, 0.92);
+  --apes-footer-from: #053629;
+  --apes-footer-to: #042a20;
+  --apes-on-primary: #ffffff;
+  --apes-page-bg: var(--apes-off-white);
+  --font-sans: "Aptos", "Segoe UI", "Helvetica Neue", sans-serif;
+  --widget-clearance: 5.5rem;
+}
+
+html {
+  color-scheme: light;
 }
 
 *,

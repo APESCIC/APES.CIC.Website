@@ -1,8 +1,8 @@
 ## Current release
 
-- Version: `v4.1.4` (Dev is carried by the milestone title)
+- Version: `v4.2.0` (Beta is carried by the milestone title)
 - Release date: `2026-12-30`
-- Release impact: maintenance release. `scripts/herd-setup.ps1` passes `--site` to `herd isolate` so PHP 8.4 isolation sticks after linking the site in Laravel Herd.
+- Release impact: theme refresh and MyAPES contact update. The public site uses the Gecko Guide theme with light and dark modes, and `/contact/` holds the MyAPES form, live chat, ticket link and retained phone numbers.
 - Operational note: preview the site in Laravel Herd with `scripts/preview.ps1`, run `scripts/validate-public-site.ps1` before staging, use `scripts/export-static-site.php` only for optional non-canonical static exports, and deploy a release tag with `gh workflow run deploy-cloudron.yml -f tag=vX.Y.Z`, which uploads only `public/`.
 
 <p align="center">
@@ -141,6 +141,7 @@ The exact structure may vary by framework, but the repository should stay easy t
 │   ├── accessibility/
 │   ├── architecture/
 │   ├── brand/
+│   ├── public-assets.md
 │   ├── compliance/
 │   └── decisions/
 ├── public/
@@ -213,7 +214,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\herd-setup.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\preview.ps1
 ```
 
-The first links your clone in Herd as `apes-cic-website` and isolates it to PHP 8.4, so Herd serves `http://apes-cic-website.test`. The second pulls the latest changes and starts Browsersync on `http://localhost:3104/`, which reloads on save. Do not rely on `file://` preview for acceptance checks. See `docs/herd/profile.md`.
+The first links your clone in Herd as `apes-cic-website` and isolates it to PHP 8.4, so Herd serves `https://apes-cic-website.test`. The second pulls the latest changes and starts Browsersync on port 3104, which reloads on save. Acceptance checks use `https://apes-cic-website.test`. Do not rely on `file://` preview for acceptance checks. See `docs/herd/profile.md`.
 
 ### 3. Optional static export for offline review or handoff
 
@@ -236,7 +237,7 @@ php scripts/check-site.php
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\validate-public-site.ps1
 ```
 
-`validate-public-site.ps1` checks routes, redirects, footers and error pages against `http://apes-cic-website.test`.
+`validate-public-site.ps1` checks routes, redirects, footers and error pages against `https://apes-cic-website.test`.
 
 ### 5. Release and deploy
 
@@ -455,7 +456,7 @@ Recommended documents:
 | Document | Purpose |
 |---|---|
 | `docs/architecture/overview.md` | System overview, major services and integration points. |
-| `docs/brand/theme-guide.md` | APES Habitat theme, logo usage, colour tokens and component rules. |
+| `docs/public-assets.md` | Public logo, mascot, hero and favicon slots, dimensions and fallbacks. |
 | `docs/accessibility/checklist.md` | Accessibility testing workflow and acceptance checks. |
 | `docs/compliance/data-protection.md` | Data handling, privacy and retention notes. |
 | `docs/compliance/public-content-review.md` | Review workflow for legal, welfare, safeguarding, donation and policy wording. |

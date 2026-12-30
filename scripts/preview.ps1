@@ -133,7 +133,7 @@ try {
     }
 
     Write-Step 'Ready'
-    Write-Ok "Open http://localhost:$($herdProfile.devServerPort) in Cursor's browser (Browsersync proxying $($herdProfile.appUrl), reloads on save)."
+    Write-Ok "Open $($herdProfile.appUrl) in Cursor's browser. Browsersync on port $($herdProfile.devServerPort) may proxy that URL for live reload."
     if ($before -ne $head) { Write-Ok "Code moved from $($before.Substring(0, 12)) to $short during the sync." }
 } finally {
     Pop-Location

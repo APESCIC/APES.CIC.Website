@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="geckoGuideTitle">
+  <title id="geckoGuideTitle">Gecko Guide mascot</title>
+  <ellipse cx="128" cy="214" rx="62" ry="12" fill="#005f5f" opacity="0.12"/>
+  <path d="M168 168c28 8 52 28 58 52 2 8-6 14-13 10-16-10-30-22-48-28" fill="#2e7d32"/>
+  <ellipse cx="118" cy="156" rx="62" ry="48" fill="#3d9b45"/>
+  <ellipse cx="118" cy="162" rx="46" ry="32" fill="#7bc67a"/>
+  <circle cx="168" cy="108" r="46" fill="#4caf50"/>
+  <ellipse cx="186" cy="118" rx="28" ry="22" fill="#66bb6a"/>
+  <circle cx="156" cy="98" r="11" fill="#f7faf9"/>
+  <circle cx="184" cy="98" r="11" fill="#f7faf9"/>
+  <circle cx="158" cy="100" r="6" fill="#263238"/>
+  <circle cx="186" cy="100" r="6" fill="#263238"/>
+  <circle cx="160" cy="98" r="2.2" fill="#ffffff"/>
+  <circle cx="188" cy="98" r="2.2" fill="#ffffff"/>
+  <path d="M176 122c8 6 18 6 26 0" fill="none" stroke="#1b5e20" stroke-width="4" stroke-linecap="round"/>
+  <path d="M142 142c8 18 28 28 48 24 8-2 10-12 3-16-16-10-34-12-51-8z" fill="#008c8c"/>
+  <path d="M150 148c10 12 24 18 40 16" fill="none" stroke="#005f5f" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="72" cy="176" rx="18" ry="12" fill="#2e7d32"/>
+  <ellipse cx="86" cy="198" rx="16" ry="11" fill="#2e7d32"/>
+  <ellipse cx="148" cy="198" rx="16" ry="11" fill="#2e7d32"/>
+  <ellipse cx="166" cy="176" rx="18" ry="12" fill="#2e7d32"/>
+  <circle cx="104" cy="138" r="5" fill="#a7c957"/>
+  <circle cx="128" cy="132" r="5" fill="#a7c957"/>
+  <circle cx="112" cy="154" r="4.5" fill="#a7c957"/>
+</svg>

@@ -161,7 +161,6 @@ if (!function_exists('apes_current_page')) {
 <div class="mini-panel">
   <p class="eyebrow">Contact APES</p>
   <ul class="clean-list">
-    <li><?= apes_render_contact_email_link() ?></li>
     <li><?= apes_render_contact_phone_link() ?></li>
     <li><?= htmlspecialchars((string) ($site['postal_address_display'] ?? APES_POSTAL_ADDRESS_DISPLAY), ENT_QUOTES) ?></li>
   </ul>
@@ -387,6 +386,14 @@ if (!function_exists('apes_current_page')) {
         return (string) ob_get_clean();
     }
 
+    function apes_myapes_contact_form_html(): string
+    {
+        ob_start();
+        require __DIR__ . '/myapes-contact-form.php';
+
+        return (string) ob_get_clean();
+    }
+
     function apes_render_page_body(string $bodyHtml, array $site, array $page): string
     {
         $replacements = [
@@ -404,6 +411,30 @@ if (!function_exists('apes_current_page')) {
             '[[SOCIAL_COMMUNITY_GRID]]' => apes_render_social_cards(apes_social_links_for_placement($site['social_profiles'] ?? [], 'socials-community')),
             '[[APPLICATION_THANK_YOU_CONTENT]]' => apes_application_thank_you_content_html(),
         ];
+
+        if (str_contains($bodyHtml, '[[MYAPES_CONTACT_FORM]]')) {
+            $replacements['[[MYAPES_CONTACT_FORM]]'] = apes_myapes_contact_form_html();
+        }
+
+        if (str_contains($bodyHtml, '[[CONTACT_OPTIONAL_EMAIL]]')) {
+            $replacements['[[CONTACT_OPTIONAL_EMAIL]]'] = apes_contact_optional_email_html();
+        }
+
+        if (str_contains($bodyHtml, '[[CONTACT_NOSCRIPT]]')) {
+            $replacements['[[CONTACT_NOSCRIPT]]'] = apes_contact_noscript_html();
+        }
+
+        if (str_contains($bodyHtml, '[[PRIVACY_CONTACT_EMAIL_NOTE]]')) {
+            $replacements['[[PRIVACY_CONTACT_EMAIL_NOTE]]'] = apes_privacy_contact_email_note_html();
+        }
+
+        if (str_contains($bodyHtml, '[[CONTACT_PHONE_LINKS]]')) {
+            $replacements['[[CONTACT_PHONE_LINKS]]'] = '<ul class="clean-list">'
+                . '<li>APES CIC: ' . apes_render_contact_phone_link() . '</li>'
+                . '<li>Shelter &amp; Rescue: ' . apes_render_tel_link(APES_SHELTER_PHONE, APES_SHELTER_PHONE_TEL) . '</li>'
+                . '<li>Pet Care Clinic: ' . apes_render_tel_link(APES_CLINIC_PHONE, APES_CLINIC_PHONE_TEL) . '</li>'
+                . '</ul>';
+        }
 
         if (preg_match_all('/\[\[FEATURE_MEDIA:([a-z0-9\-]+)\]\]/i', $bodyHtml, $matches)) {
             foreach (array_unique($matches[1]) as $featureKey) {
@@ -570,7 +601,7 @@ if ($breadcrumb_schema !== null) {
     $schema_graph[] = $breadcrumb_schema;
 }
 ?><!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -596,6 +627,7 @@ if ($breadcrumb_schema !== null) {
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png" />
   <link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <?php require __DIR__ . '/theme-boot.php'; ?>
   <link rel="stylesheet" href="/theme/site.css" />
   <script type="application/ld+json"><?= json_encode($schema_graph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?></script>
   <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" defer></script>
@@ -698,9 +730,9 @@ if ($breadcrumb_schema !== null) {
           </div>
           <div class="mini-panel">
             <p class="eyebrow">Need help?</p>
-            <p>Use the APES contact centre or Help Centre if you are unsure which route fits your situation best.</p>
+            <p>Use the APES contact page or Help Centre if you are unsure which route fits your situation best.</p>
             <div class="action-stack">
-                <a class="button button-secondary" href="https://contact.apes.org.uk/" target="_blank" rel="noopener noreferrer">Contact centre</a>
+                <a class="button button-secondary" href="/contact/">Contact APES</a>
                 <a class="button button-secondary" href="https://help.apes.org.uk/" target="_blank" rel="noopener noreferrer">Help Centre</a>
             </div>
           </div>
@@ -708,6 +740,8 @@ if ($breadcrumb_schema !== null) {
       </aside>
     </section>
   </main>
+
+  <?php require __DIR__ . '/gecko-guide.php'; ?>
 
   <?php require __DIR__ . '/footer.php'; ?>
 </body>

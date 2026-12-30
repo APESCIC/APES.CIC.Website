@@ -1,12 +1,17 @@
 <?php
 declare(strict_types=1);
 
-const APES_FALLBACK_VERSION = 'v4.1.4';
+const APES_FALLBACK_VERSION = 'v4.2.0';
 const APES_SITE_NAME = 'Association of Protecting Exotic Species CIC';
 const APES_CIC_NUMBER = '16253848';
-const APES_CONTACT_EMAIL = 'info@apes.org.uk';
 const APES_CONTACT_PHONE = '01744 374 015';
 const APES_CONTACT_PHONE_TEL = '01744374015';
+const APES_SHELTER_PHONE = '0300 302 0227';
+const APES_SHELTER_PHONE_TEL = '03003020227';
+const APES_CLINIC_PHONE = '0300 302 0228';
+const APES_CLINIC_PHONE_TEL = '03003020228';
+const APES_MYAPES_CONTACT_EMAIL = 'apes@myapes.me.uk';
+const APES_MYAPES_CONTACT_EMAIL_ENABLED = false;
 const APES_POSTAL_ADDRESS_DISPLAY = '40 Morris Street, St Helens, Merseyside, WA9 3EN';
 const APES_PRIMARY_DOMAIN = 'https://www.apes.org.uk';
 const APES_NEWSROOM_URL = 'https://www.apesnews.org.uk/';
@@ -31,6 +36,8 @@ function apes_internal_redirects(): array
         '/messages/' => '/messages/vol-stu-application-thank-you/',
         '/messages/volunteer-student-placement-interview-booking-links' => '/messages/vol-stu-application-thank-you/',
         '/messages/volunteer-student-placement-interview-booking-links/' => '/messages/vol-stu-application-thank-you/',
+        '/contact-centre' => '/contact/',
+        '/contact-centre/' => '/contact/',
     ];
 }
 
@@ -232,21 +239,81 @@ function apes_page_is_indexable(array $page): bool
     return !str_contains($robots, 'noindex') && $httpStatus < 400;
 }
 
-function apes_render_contact_email_link(string $class = ''): string
+function apes_render_contact_phone_link(string $class = ''): string
 {
-    $email = htmlspecialchars(APES_CONTACT_EMAIL, ENT_QUOTES);
+    return apes_render_tel_link(APES_CONTACT_PHONE, APES_CONTACT_PHONE_TEL, $class);
+}
+
+function apes_render_tel_link(string $display, string $tel, string $class = ''): string
+{
+    $displayAttr = htmlspecialchars($display, ENT_QUOTES);
+    $telAttr = htmlspecialchars($tel, ENT_QUOTES);
+    $classAttr = $class === '' ? '' : ' class="' . htmlspecialchars($class, ENT_QUOTES) . '"';
+
+    return '<a' . $classAttr . ' href="tel:' . $telAttr . '">' . $displayAttr . '</a>';
+}
+
+function apes_myapes_contact_email_enabled(): bool
+{
+    $override = getenv('APES_MYAPES_CONTACT_EMAIL_ENABLED');
+
+    if ($override === '1' || $override === 'true') {
+        return true;
+    }
+
+    if ($override === '0' || $override === 'false') {
+        return false;
+    }
+
+    return APES_MYAPES_CONTACT_EMAIL_ENABLED;
+}
+
+function apes_render_myapes_contact_email_link(string $class = ''): string
+{
+    if (!apes_myapes_contact_email_enabled()) {
+        return '';
+    }
+
+    $email = htmlspecialchars(APES_MYAPES_CONTACT_EMAIL, ENT_QUOTES);
     $classAttr = $class === '' ? '' : ' class="' . htmlspecialchars($class, ENT_QUOTES) . '"';
 
     return '<a' . $classAttr . ' href="mailto:' . $email . '" rel="nofollow">' . $email . '</a>';
 }
 
-function apes_render_contact_phone_link(string $class = ''): string
+function apes_contact_optional_email_html(): string
 {
-    $display = htmlspecialchars(APES_CONTACT_PHONE, ENT_QUOTES);
-    $tel = htmlspecialchars(APES_CONTACT_PHONE_TEL, ENT_QUOTES);
-    $classAttr = $class === '' ? '' : ' class="' . htmlspecialchars($class, ENT_QUOTES) . '"';
+    if (!apes_myapes_contact_email_enabled()) {
+        return '';
+    }
 
-    return '<a' . $classAttr . ' href="tel:' . $tel . '">' . $display . '</a>';
+    return '<p>You can also use the form or email us at ' . apes_render_myapes_contact_email_link() . '.</p>';
+}
+
+function apes_privacy_contact_email_note_html(): string
+{
+    $contact = '<a href="/contact/">contact page</a>';
+
+    if (apes_myapes_contact_email_enabled()) {
+        return '<p>People can use the contact options listed on the ' . $contact . '. When that page shows an email address, personal data sent to the address by email is handled as a contact enquiry. This policy does not publish the address.</p>';
+    }
+
+    return '<p>People can use the contact options listed on the ' . $contact . '. This policy does not offer or publish an email address while that route is switched off.</p>';
+}
+
+function apes_contact_noscript_html(): string
+{
+    $ticket = '<a class="text-link" href="https://myaccount.myapes.me.uk/open-a-ticket">Open a ticket | MyAPES Account</a>';
+    $email = apes_myapes_contact_email_enabled()
+        ? ' You can also email ' . apes_render_myapes_contact_email_link() . '.'
+        : '';
+
+    return '<noscript class="note-panel"><p>The contact form and live chat need JavaScript. Use '
+        . $ticket
+        . ' or write to APES at '
+        . htmlspecialchars(APES_POSTAL_ADDRESS_DISPLAY, ENT_QUOTES)
+        . '.'
+        . $email
+        . '</p></noscript>';
 }
 
 function apes_version(): string
@@ -291,7 +358,6 @@ function apes_site_data(): array
         'site_name' => APES_SITE_NAME,
         'site_short_name' => 'APES CIC',
         'cic_number' => APES_CIC_NUMBER,
-        'contact_email' => APES_CONTACT_EMAIL,
         'contact_phone' => APES_CONTACT_PHONE,
         'contact_phone_display' => APES_CONTACT_PHONE,
         'contact_phone_tel' => APES_CONTACT_PHONE_TEL,
@@ -442,7 +508,7 @@ function apes_site_data(): array
                 'recommendation_title' => 'Shelter and surrender support',
                 'description' => 'Start with the APES Shelter & Rescue surrender route so APES can separate owner surrender from stray or emergency cases.',
                 'primary' => ['label' => 'Start surrender route', 'href' => 'https://www.apesshelter.org.uk/', 'external' => true],
-                'secondary' => ['label' => 'Contact the contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true],
+                'secondary' => ['label' => 'Contact APES', 'href' => '/contact/'],
                 'alternatives' => [
                     ['label' => 'Read 24/7 services guidance', 'href' => '/24-7-services/'],
                     ['label' => 'Open Help Centre', 'href' => 'https://help.apes.org.uk/', 'external' => true],
@@ -519,7 +585,7 @@ function apes_site_data(): array
                 'primary' => ['label' => 'Read urgent guidance', 'href' => '/24-7-services/'],
                 'secondary' => ['label' => 'Contact APES', 'href' => '/contact/'],
                 'alternatives' => [
-                    ['label' => 'Open contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true],
+                    ['label' => 'Contact APES', 'href' => '/contact/'],
                     ['label' => 'Visit opening times', 'href' => '/opening-times/'],
                 ],
                 'note' => 'Do not rely on routine forms alone for immediate danger, injury, traffic risk or public-safety incidents.',
@@ -626,7 +692,6 @@ function apes_site_data(): array
                     ['label' => 'Visit the centre', 'href' => '/the-center/'],
                     ['label' => 'Opening times', 'href' => '/opening-times/'],
                     ['label' => 'Contact page', 'href' => '/contact/'],
-                    ['label' => 'Contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true],
                 ],
             ],
             [
@@ -1125,7 +1190,7 @@ HTML,
   </div>
   <div class="action-row">
     <a class="button button-primary" href="/contact/">Contact APES</a>
-    <a class="button button-secondary" href="https://contact.apes.org.uk/" target="_blank" rel="noreferrer">Open contact centre</a>
+    <a class="button button-secondary" href="/contact/">Contact APES</a>
   </div>
 </section>
 
@@ -1652,7 +1717,7 @@ HTML,
                 'related_links' => [
                     ['label' => 'Volunteer application form', 'href' => 'https://service.sheltermanager.com/asmservice?account=apes&method=online_form_html&formid=72', 'external' => true],
                     ['label' => 'Thank you and interview booking', 'href' => '/messages/vol-stu-application-thank-you/'],
-                    ['label' => 'Contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true],
+                    ['label' => 'Contact page', 'href' => '/contact/'],
                     ['label' => 'Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true],
                 ],
             ],
@@ -1678,7 +1743,7 @@ HTML,
                 'related_links' => [
                     ['label' => 'Volunteer and student placements', 'href' => '/volunteer/'],
                     ['label' => 'Volunteer application form', 'href' => 'https://service.sheltermanager.com/asmservice?account=apes&method=online_form_html&formid=72', 'external' => true],
-                    ['label' => 'Contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true],
+                    ['label' => 'Contact page', 'href' => '/contact/'],
                     ['label' => 'Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true],
                 ],
             ],
@@ -2354,7 +2419,7 @@ HTML,
     <h2>15. Contact information</h2>
     <ul class="clean-list">
       <li>Address: 40 Morris Street, St Helens, Merseyside, WA9 3EN</li>
-      <li>Email: legal@apes.org.uk</li>
+      <li>Contact form: <a class="text-link" href="/contact/">Contact APES</a></li>
       <li>Phone: 01744 374 015</li>
     </ul>
   </article>
@@ -2465,6 +2530,8 @@ HTML,
     <h2>2. Information we collect</h2>
     <p>The public policy says APES may collect personal information such as name, email, postal address, phone number, payment details handled by a secure payment partner, and account credentials where accounts exist.</p>
     <p>It also describes non-personal information such as browser type, operating system, IP address, device details and website usage data.</p>
+    <p>Messages sent through the contact form on the <a class="text-link" href="/contact/">contact page</a> are processed by MyAPES. MyAPES acts as the processor for those contact form submissions.</p>
+    [[PRIVACY_CONTACT_EMAIL_NOTE]]
   </article>
   <article class="policy-block">
     <h2>3. How APES uses information</h2>
@@ -2486,7 +2553,7 @@ HTML,
   </article>
   <article class="policy-block">
     <h2>6. Third-party services</h2>
-    <p>APES works with third-party services such as Stripe for secure payment handling, and those providers have their own privacy policies.</p>
+    <p>APES works with third-party services such as Stripe for secure payment handling, and those providers have their own privacy policies. Contact form submissions from the <a class="text-link" href="/contact/">contact page</a> are handled by MyAPES as processor. Live chat is provided by Chatwoot.</p>
   </article>
   <article class="policy-block">
     <h2>7. Data security</h2>
@@ -2512,9 +2579,10 @@ HTML,
     <h2>12. Contact information</h2>
     <ul class="clean-list">
       <li>Address: 40 Morris Street, St Helens, Merseyside, WA9 3EN</li>
-      <li>Email: legal@apes.org.uk</li>
+      <li>Contact form: <a class="text-link" href="/contact/">Contact APES</a></li>
       <li>Phone: 01744 374 015</li>
     </ul>
+    [[PRIVACY_CONTACT_EMAIL_NOTE]]
   </article>
 </section>
 HTML,
@@ -2667,6 +2735,14 @@ HTML,
     <p>The current public privacy wording says APES may use cookies and similar tracking technologies to support website operation and hold certain information.</p>
   </article>
   <article class="policy-block">
+    <h2>Embedded form and live chat</h2>
+    <p>The <a class="text-link" href="/contact/">contact page</a> embeds the MyAPES contact form in an iframe and loads the Chatwoot live chat widget. Those services may use their own cookies or similar storage under their own policies.</p>
+  </article>
+  <article class="policy-block">
+    <h2>Light and dark theme preference</h2>
+    <p>If you choose light or dark theme, the website stores that preference in this browser only. The stored value contains no personal data and is not transmitted to APES. Clearing site data returns the first-visit default of light.</p>
+  </article>
+  <article class="policy-block">
     <h2>Browser controls</h2>
     <p>Users can instruct their browser to refuse cookies, though parts of APES websites may not function properly as a result.</p>
   </article>
@@ -2683,109 +2759,54 @@ HTML,
             ],
             'contact' => [
                 'route' => '/contact/',
-                'meta_title' => 'Contact APES | Find support and contact routes',
+                'meta_title' => 'Contact APES | Form, live chat and phone numbers',
                 'title' => 'Contact APES',
-                'description' => 'Contact APES through the public contact centre, telephone, address and connected support routes.',
+                'description' => 'Contact APES with the MyAPES form, live chat, ticket link, phone numbers and postal address. Help Centre articles remain available for self-serve help.',
                 'hero_kicker' => 'Contact and support',
-                'hero_title' => 'Use the best APES route for help, support and enquiries.',
-                'hero_summary' => 'Use the APES contact centre, help resources, phone number or postal details to reach the right support route quickly.',
+                'hero_title' => 'Send a message, start live chat or call APES.',
+                'hero_summary' => 'Use the MyAPES contact form, live chat or the main, Shelter and Clinic phone numbers. Help Centre articles stay available if you want to look something up first.',
                 'hero_actions' => [
-                    ['label' => 'Open contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true, 'variant' => 'primary'],
-                    ['label' => 'Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true, 'variant' => 'secondary'],
+                    ['label' => 'Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true, 'variant' => 'primary'],
+                    ['label' => 'Opening times', 'href' => '/opening-times/', 'variant' => 'secondary'],
                 ],
-                'pills' => ['Contact centre', 'Phone and email', 'Support hub'],
+                'pills' => ['MyAPES form', 'Live chat', 'Phone numbers'],
                 'body_html' => <<<'HTML'
-<section class="section-shell split-panel">
+<section class="section-shell">
   <div class="note-panel">
-    <h2>Best contact route</h2>
-    <p>Please use the live chat or contact centre where possible. The public site describes these as the best ways to contact APES.</p>
-    <p><a class="text-link" href="https://contact.apes.org.uk/" target="_blank" rel="noreferrer">Contact APES via the contact centre</a></p>
-  </div>
-  <div class="note-panel">
-    <h2>Direct details</h2>
-    <ul class="clean-list">
-      <li>Email: <a href="mailto:info@apes.org.uk" rel="nofollow">info@apes.org.uk</a></li>
-      <li>Phone: 01744 374 015</li>
-      <li>Address: 40 Morris Street, St Helens, Merseyside, WA9 3EN</li>
-    </ul>
+    <h2>Send a message to APES</h2>
+    <p>Use the MyAPES contact form below. APES uses this route for public enquiries.</p>
+    [[CONTACT_OPTIONAL_EMAIL]]
+    [[MYAPES_CONTACT_FORM]]
+    <div class="action-row">
+      <button class="button button-secondary" type="button" data-live-chat-open>Open live chat</button>
+      <a class="button button-secondary" href="https://myaccount.myapes.me.uk/open-a-ticket">Open a ticket | MyAPES Account</a>
+    </div>
+    [[CONTACT_NOSCRIPT]]
   </div>
 </section>
 
-<section class="section-shell">
-  <div class="card-grid card-grid-three">
-    <article class="info-card">
-      <h3>Working hours</h3>
-      <p>Weekdays and weekends are publicly listed as 10:00 AM to 5:00 PM, matching the canonical opening-times route.</p>
-    </article>
-    <article class="info-card">
-      <h3>Important links</h3>
-      <p>Donate, volunteer and connected services remain visible from this page because it acts as a support hub in the live site.</p>
-    </article>
-    <article class="info-card">
-      <h3>Connected platforms</h3>
-      <p>MyAPES, members area, public resources and APES Social remain external journeys rather than local rebuild features.</p>
-    </article>
+<section class="section-shell split-panel">
+  <div class="note-panel">
+    <h2>Phone numbers</h2>
+    <p>Call the team that matches your enquiry. The main APES CIC number is listed first.</p>
+    [[CONTACT_PHONE_LINKS]]
+  </div>
+  <div class="note-panel">
+    <h2>Postal address</h2>
+    <p>40 Morris Street, St Helens, Merseyside, WA9 3EN</p>
+    <p>Help Centre articles remain available as self-serve help: <a class="text-link" href="https://help.apes.org.uk/" target="_blank" rel="noopener noreferrer">Help Centre</a>.</p>
   </div>
 </section>
 
 <section class="note-panel">
   <h2>Visit and access note</h2>
-  <p>If you need to attend in person, check opening times and visit guidance first. Use the contact centre or direct contact route to confirm appointment-based attendance where needed rather than assuming immediate on-site availability.</p>
+  <p>If you need to attend in person, check opening times and visit guidance first. Use the contact form, live chat or a phone number to confirm appointment-based attendance where needed rather than assuming immediate on-site availability.</p>
 </section>
 HTML,
                 'related_links' => [
-                    ['label' => 'Contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true],
                     ['label' => 'Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true],
                     ['label' => 'MyAPES', 'href' => 'https://www.myapes.me.uk/', 'external' => true],
-                ],
-            ],
-            'contact-centre' => [
-                'route' => '/contact-centre/',
-                'meta_title' => 'Contact centre | External APES support route',
-                'title' => 'Contact centre',
-                'description' => 'Bridge page for the external APES contact centre and linked support routes.',
-                'hero_kicker' => 'Support bridge',
-                'hero_title' => 'Open the APES contact centre.',
-                'hero_summary' => 'Open the external APES contact centre for tickets, live-chat support and guided access to the wider help system.',
-                'hero_actions' => [
-                    ['label' => 'Open contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true, 'variant' => 'primary'],
-                    ['label' => 'Open Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true, 'variant' => 'secondary'],
-                ],
-                'pills' => ['External support hub', 'Ticket routes', 'Knowledge base'],
-                'body_html' => <<<'HTML'
-<section class="section-shell">
-  <p>Use the external APES contact centre for general enquiries, live-chat support and the best available routing into the wider APES help system.</p>
-  <div class="card-grid card-grid-two">
-    <article class="info-card">
-      <h3>Open a ticket</h3>
-      <p>The live contact-centre page routes visitors to ticket flows for APES CIC, Shelter &amp; Rescue, Pet Care Clinic, Pet Shop, legal, marketing, public relations, MyAPES support and reception.</p>
-    </article>
-    <article class="info-card">
-      <h3>Call or self-serve</h3>
-      <p>The live page also offers phone routes for different APES services and links to knowledgebase content for people who prefer self-serve support.</p>
-    </article>
-  </div>
-</section>
-<section class="section-shell">
-  <div class="card-grid card-grid-three">
-    <article class="info-card">
-      <h3>Main APES CIC line</h3>
-      <p>01744 374 015</p>
-    </article>
-    <article class="info-card">
-      <h3>Shelter &amp; Rescue line</h3>
-      <p>0300 302 0227</p>
-    </article>
-    <article class="info-card">
-      <h3>Pet Care Clinic line</h3>
-      <p>0300 302 0228</p>
-    </article>
-  </div>
-</section>
-HTML,
-                'related_links' => [
-                    ['label' => 'Contact APES', 'href' => '/contact/'],
-                    ['label' => 'Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true],
+                    ['label' => 'Opening times', 'href' => '/opening-times/'],
                 ],
             ],
             'search' => [
@@ -2865,9 +2886,9 @@ HTML,
                 'hero_summary' => 'Track every major release for this website, including updates, fixes, compliance changes, and user-facing improvements.',
                 'hero_actions' => [
                     ['label' => 'Expand all releases', 'href' => '#release-list', 'variant' => 'primary'],
-                    ['label' => 'View current release', 'href' => '#release-v411', 'variant' => 'secondary'],
+                    ['label' => 'View current release', 'href' => '#release-v420', 'variant' => 'secondary'],
                 ],
-                'pills' => ['Current version ' . $siteVersion, 'Patch beta', 'Repository standards'],
+                'pills' => ['Current version ' . $siteVersion, 'Minor beta', 'Theme refresh'],
                 'body_html' => <<<'HTML'
 <section class="section-shell">
   <div class="release-tools">
@@ -2895,7 +2916,47 @@ HTML,
 </section>
 
 <section class="section-shell" id="release-list">
-  <details class="release-card" data-release-card data-tags="current fixed internal-only" open id="release-v414">
+  <details class="release-card" data-release-card data-tags="current added public-facing accessibility" open id="release-v420">
+    <summary>
+      <span class="release-version">v4.2.0</span>
+      <span class="release-date">2026-12-30</span>
+    </summary>
+    <div class="release-body">
+      <div class="pill-row">
+        <span class="pill pill-version">Version v4.2.0</span>
+        <span class="pill pill-status">Dev</span>
+        <span class="pill pill-type">Added</span>
+      </div>
+      <h3>Summary</h3>
+      <p>Theme refresh and contact update. The public site now uses the Gecko Guide theme with light and dark modes, and visitors contact APES through the MyAPES form, live chat, the ticket link and the retained phone numbers.</p>
+      <h3>Detailed changes</h3>
+      <ul class="clean-list">
+        <li>Shared layouts use the approved Gecko Guide theme, responsive components and a visitor-controlled light or dark theme, with light as the first-visit default.</li>
+        <li>The Gecko Guide mascot and page-aware hints sit before the footer and can be minimised for the current session.</li>
+        <li><code>/contact/</code> embeds the MyAPES contact form, offers live chat, links to Open a ticket | MyAPES Account, and lists 01744 374 015, 0300 302 0227 and 0300 302 0228.</li>
+        <li><code>/contact-centre/</code> redirects to <code>/contact/</code>. Visitor-facing email routes are removed, except retained <code>/24-7-services/</code> content and historical changelog entries.</li>
+      </ul>
+      <h3>Affected areas</h3>
+      <ul class="clean-list">
+        <li>Website: www.apes.org.uk</li>
+        <li>Page or route: shared header, footer, homepage, <code>/contact/</code>, policies, Change Log Hub and branded error pages</li>
+        <li>Public impact: refreshed theme, light and dark modes, Gecko Guide, and the MyAPES contact form</li>
+        <li>Internal impact: v4.2.0 theme refresh and MyAPES contact work</li>
+      </ul>
+      <h3>Version decision</h3>
+      <ul class="clean-list">
+        <li>Previous version: v4.1.4</li>
+        <li>New version: v4.2.0 (Beta is carried by the milestone title)</li>
+        <li>Version type: minor</li>
+      </ul>
+      <h3>Validation</h3>
+      <ul class="clean-list">
+        <li>Checks run: PHP lint, site checks, public-site validation, optional static export, and Herd preview at the secured local .test site</li>
+        <li>Rollback notes: deploy the previous tag with the Cloudron deploy workflow</li>
+      </ul>
+    </div>
+  </details>
+  <details class="release-card" data-release-card data-tags="fixed internal-only" id="release-v414">
     <summary>
       <span class="release-version">v4.1.4</span>
       <span class="release-date">2026-12-30</span>
@@ -4453,6 +4514,191 @@ function apes_route_map(): array
     return $map;
 }
 
+/**
+ * @return array{title: string, body: string, href: string, label: string}
+ */
+function apes_gecko_guide_for_page(string $pageKey): array
+{
+    $fallback = [
+        'title' => 'Gecko Guide',
+        'body' => 'Use the main navigation, site search or the contact page if you need help finding the right APES journey.',
+        'href' => '/contact/',
+        'label' => 'Show me',
+    ];
+
+    $hints = [
+        'home' => [
+            'body' => 'Start with the route finder on this page, or open the Services hub if you already know which APES team you need.',
+            'href' => '/services/',
+        ],
+        'services' => [
+            'body' => 'The Services hub groups rescue, care, boarding, education and lost-and-found routes. Choose the closest match, then read that page before you get in touch.',
+            'href' => '/bookings/',
+        ],
+        'lost-n-found-pets' => [
+            'body' => 'Use the lost and found guidance on this page. If the animal is unsafe or the situation is urgent, read the 24/7 services page next.',
+            'href' => '/24-7-services/',
+        ],
+        '24-7-services' => [
+            'body' => 'This page explains urgent and out-of-hours guidance. For a non-urgent message, use the contact page form, live chat or phone numbers.',
+            'href' => '/contact/',
+        ],
+        'pet-boarding' => [
+            'body' => 'Boarding uses the approved external booking route. Check the Bookings page for the other care and visit journeys.',
+            'href' => '/bookings/',
+        ],
+        'animal-therapy' => [
+            'body' => 'Therapy sessions are arranged through APES. Use Bookings or the contact page rather than arriving unannounced.',
+            'href' => '/bookings/',
+        ],
+        'educational-visits' => [
+            'body' => 'Educational visits are booked in advance. Open Bookings to find the visit route that matches your group.',
+            'href' => '/bookings/',
+        ],
+        'bookings' => [
+            'body' => 'This page lists the current booking routes. If none of them fit, use the contact page form or phone numbers.',
+            'href' => '/contact/',
+        ],
+        'donate' => [
+            'body' => 'This is the main donation route. Fundraising priorities, animal causes and the Help Us Move appeal are linked from Support APES.',
+            'href' => '/donating/fundraising/',
+        ],
+        'fundraising' => [
+            'body' => 'These are the current operational priorities. You can donate from the Donate page or look at other support routes.',
+            'href' => '/donate/',
+        ],
+        'animal-causes' => [
+            'body' => 'Animal causes sit alongside the main Donate page. Choose a cause here, or give through the general donation route.',
+            'href' => '/donate/',
+        ],
+        'help-us-move' => [
+            'body' => 'This appeal supports relocation and continuity of care. You can donate or read how else to support APES.',
+            'href' => '/donate/',
+        ],
+        'apes-pet-shop' => [
+            'body' => 'The pet shop is a connected fundraising route. The Donate page remains the main way to support rescue work.',
+            'href' => '/donate/',
+        ],
+        'mailing-lists' => [
+            'body' => 'Mailing-list routes are for updates. News and organisation notices now live in APES Newsroom.',
+            'href' => '/news/',
+        ],
+        'enterprise-mailing-list' => [
+            'body' => 'This route is for partner and enterprise interest. Public updates still go through APES Newsroom.',
+            'href' => '/news/',
+        ],
+        'sponsors' => [
+            'body' => 'Sponsor and partner information is here. If you want to offer support, use Donate or the enterprise mailing-list route.',
+            'href' => '/enterprise-mailing-list/',
+        ],
+        'volunteer' => [
+            'body' => 'Read the volunteer and placement guidance on this page before you apply. Interview booking links appear after a successful application.',
+            'href' => '/contact/',
+        ],
+        'application-thank-you' => [
+            'body' => 'Use the interview booking links on this page if they match your application. Other questions can go through the contact page.',
+            'href' => '/contact/',
+        ],
+        'our-main-mission-statement' => [
+            'body' => 'This page explains the APES mission. About APES and the rescue services pages show how that mission is put into practice.',
+            'href' => '/about-us/',
+        ],
+        'support-ethical-rehabilitation' => [
+            'body' => 'This page covers rehabilitation standards. Adoption and re-homing policies explain the public placement routes.',
+            'href' => '/policies/adoption-policy/',
+        ],
+        'the-center' => [
+            'body' => 'Check opening times before you visit. Appointment-based attendance should be confirmed through the contact page.',
+            'href' => '/opening-times/',
+        ],
+        'opening-times' => [
+            'body' => 'Opening times are listed here. For urgent or out-of-hours questions, read the 24/7 services guidance.',
+            'href' => '/24-7-services/',
+        ],
+        'about-us' => [
+            'body' => 'About APES introduces the organisation. Services, policies and the contact page cover the main public journeys.',
+            'href' => '/services/',
+        ],
+        'socials' => [
+            'body' => 'These are follow links for public updates. To send APES a message, use the contact page rather than a social comment.',
+            'href' => '/contact/',
+        ],
+        'apes-communities' => [
+            'body' => 'Community spaces are for updates and discussion. Service questions still belong on the contact page.',
+            'href' => '/contact/',
+        ],
+        'staff' => [
+            'body' => 'This page introduces the public team overview. Volunteer routes and contact details are on their own pages.',
+            'href' => '/volunteer/',
+        ],
+        'policies' => [
+            'body' => 'The policies hub lists welfare and website policies. Privacy, terms and cookies each have their own page.',
+            'href' => '/policies/privacy/',
+        ],
+        'privacy' => [
+            'body' => 'This is the privacy policy. Cookie guidance and the terms of service sit alongside it in the policies hub.',
+            'href' => '/policies/cookies/',
+        ],
+        'terms-of-service' => [
+            'body' => 'These are the website terms. Privacy and cookie guidance explain how information and browser storage are handled.',
+            'href' => '/policies/privacy/',
+        ],
+        'cookies' => [
+            'body' => 'Cookie guidance is here. The privacy policy covers personal information, including the contact form.',
+            'href' => '/policies/privacy/',
+        ],
+        'adoption-policy' => [
+            'body' => 'Read this policy before starting an adoption. The Shelter and Rescue site holds the current adoptable animals.',
+            'href' => '/policies/',
+        ],
+        're-homing-policy' => [
+            'body' => 'This policy explains re-homing checks. If you can no longer care for a pet, start with the Services hub rather than a general message.',
+            'href' => '/services/',
+        ],
+        'euthanasia-policy' => [
+            'body' => 'This welfare policy is for reference. Urgent animal concerns should use the 24/7 services guidance.',
+            'href' => '/24-7-services/',
+        ],
+        'contact' => [
+            'body' => 'Use the form, live chat, ticket link or the labelled phone numbers on this page. Help Centre articles stay available if you want to look something up first.',
+            'href' => 'https://help.apes.org.uk/',
+        ],
+        'search' => [
+            'body' => 'Search works best with a short term such as donate, volunteer or policy. The Services hub is a good next step if you are still choosing a route.',
+            'href' => '/services/',
+        ],
+        'news' => [
+            'body' => 'News now lives in APES Newsroom. This page explains the hand-off and keeps the older news routes moving.',
+            'href' => 'https://www.apesnews.org.uk/',
+        ],
+        'change-log-hub' => [
+            'body' => 'The Change Log Hub records website releases. Use the main navigation to return to public services and support pages.',
+            'href' => '/',
+        ],
+        'error-403' => [
+            'body' => 'That page is not available. Return home or use the contact page if you were expecting a public APES route.',
+            'href' => '/',
+        ],
+        'error-404' => [
+            'body' => 'That address is not a current APES page. Try search, the homepage, or the contact page.',
+            'href' => '/search/',
+        ],
+        'error-500' => [
+            'body' => 'The page could not be shown just now. Try the homepage, or use the contact page if you still need help.',
+            'href' => '/',
+        ],
+    ];
+
+    $hint = $hints[$pageKey] ?? [];
+
+    return [
+        'title' => $fallback['title'],
+        'body' => (string) ($hint['body'] ?? $fallback['body']),
+        'href' => (string) ($hint['href'] ?? $fallback['href']),
+        'label' => $fallback['label'],
+    ];
+}
+
 function apes_path_from_request_uri(string $requestUri): string
 {
     $path = parse_url($requestUri, PHP_URL_PATH) ?: '/';
@@ -4495,7 +4741,6 @@ function apes_breadcrumb_section(string $section): array
         'services' => ['label' => 'Services', 'href' => '/services/'],
         'donating' => ['label' => 'Support APES', 'href' => '/donate/'],
         'about-us' => ['label' => 'About APES', 'href' => '/about-us/'],
-        'contact-centre' => ['label' => 'Contact centre', 'href' => '/contact-centre/'],
         'change-log-hub' => ['label' => 'Change Log Hub', 'href' => '/change-log-hub/'],
         'messages' => ['label' => 'Volunteer and placements', 'href' => '/volunteer/'],
         default => ['label' => ucwords(str_replace('-', ' ', $section))],

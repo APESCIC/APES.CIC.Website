@@ -44,7 +44,7 @@
         <p>Part of <?= htmlspecialchars(APES_SITE_NAME, ENT_QUOTES) ?>.</p>
         <p>&copy; <?= htmlspecialchars((string) $site['year'], ENT_QUOTES) ?> <?= htmlspecialchars(APES_SITE_NAME, ENT_QUOTES) ?> &middot; CIC No: <?= htmlspecialchars(APES_CIC_NUMBER, ENT_QUOTES) ?></p>
         <p>Registered office: <?= htmlspecialchars($site['registered_address'], ENT_QUOTES) ?></p>
-        <p>Public contact: <?= apes_render_contact_email_link('footer-inline-link') ?> &middot; <?= apes_render_contact_phone_link('footer-inline-link') ?></p>
+        <p>Public contact: <?= apes_render_contact_phone_link('footer-inline-link') ?></p>
       </div>
       <p class="footer-bar__links">
         <?php foreach ($site['footer_required_links'] as $index => $link): ?>

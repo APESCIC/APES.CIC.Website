@@ -9,8 +9,8 @@ Laravel Herd is the only supported local set-up (never Laragon). Slot values (pr
 
 ## Live preview gate (before any change)
 
-1. Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\preview.ps1`. It merges `origin/main` into the milestone branch (never rebases or pushes), runs `npm ci` when the lock file changed, checks Herd is running and the site is linked to this clone on PHP 8.4, checks `http://apes-cic-website.test/VERSION` matches this checkout's `public/VERSION`, and starts Browsersync on port 3104.
-2. Exit 0: open `http://localhost:3104` (Browsersync, proxying `http://apes-cic-website.test`) in Cursor's browser, confirm the page loaded, then say "Preview ready, starting work". Exit 3: a decision is needed, ask with AskQuestion. Exit 1: a blocker, report it.
+1. Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\preview.ps1`. It merges `origin/main` into the milestone branch (never rebases or pushes), runs `npm ci` when the lock file changed, checks Herd is running and the site is linked to this clone on PHP 8.4, checks `https://apes-cic-website.test/VERSION` matches this checkout's `public/VERSION`, and starts Browsersync on port 3104.
+2. Exit 0: open `https://apes-cic-website.test` in Cursor's browser, confirm the page loaded, then say "Preview ready, starting work". Exit 3: a decision is needed, ask with AskQuestion. Exit 1: a blocker, report it.
 3. If the site is missing or on the wrong PHP, run `scripts\herd-setup.ps1`. It links the repo in Herd as `apes-cic-website` and isolates it to PHP 8.4. Starting the Herd app needs Bambie's click: ask with AskQuestion.
 
 ## Commands

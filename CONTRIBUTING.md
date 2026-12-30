@@ -6,8 +6,8 @@ Thank you for helping. This page is the short version; the rules agents and peop
 
 Laravel Herd is the supported local set-up.
 
-1. Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\herd-setup.ps1` once. It links your clone in Herd as `apes-cic-website` on PHP 8.4, so Herd serves `http://apes-cic-website.test` from `public/`. The root `LocalValetDriver.php` applies the `public/.htaccess` redirects and forbidden paths, which Herd's nginx would otherwise ignore.
-2. Before each change, run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\preview.ps1`. It pulls the latest changes and starts Browsersync on `http://localhost:3104`, which reloads the page when you save.
+1. Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\herd-setup.ps1` once. It links your clone in Herd as `apes-cic-website` on PHP 8.4, so Herd serves `https://apes-cic-website.test` from `public/`. The root `LocalValetDriver.php` applies the `public/.htaccess` redirects and forbidden paths, which Herd's nginx would otherwise ignore.
+2. Before each change, run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\preview.ps1`. It pulls the latest changes and starts Browsersync on port 3104. Acceptance checks use `https://apes-cic-website.test`.
 3. Check every page you change on desktop and mobile, and run `php scripts/check-site.php`.
 
 ## How work ships

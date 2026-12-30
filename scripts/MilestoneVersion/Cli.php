@@ -17,8 +17,8 @@ final class Cli
 Usage: php scripts/milestone-version <command> [arguments]
 
   next [--version-only]          Next milestone: the open milestone with the lowest version above the latest tag
-  branch [--issue <n>]           Milestone branch name, or the issue branch name with --issue
-  pr-title <issue>               PR title for an issue, using the issue's milestone version
+  branch [--issue <n>]           Milestone branch name (legacy --issue prints a per-issue branch label)
+  pr-title <issue>               Milestone pull request title for the issue's milestone version
   check-title "<title>"          Fail if the title uses a milestone number or the wrong version
       [--version vX.Y.Z | --issue <n> | --pr <n>]
   check-branch "<name>"          Fail if the branch uses a milestone number or the wrong version
@@ -100,8 +100,6 @@ TXT;
         $this->line(sprintf('Milestone branch: %s', Milestones::branch($next['version'], $next['title'])));
         $this->line(sprintf('Milestone PR:     %s', Milestones::pullRequestTitle($next['version'], $next['title'])));
         $this->line(sprintf('Release title:    %s', Milestones::releaseTitle($next['version'], $next['title'])));
-        $this->line('Issue branch:     <type>/<issue>-<slug>, for example chore/42-fix-login');
-        $this->line(sprintf('PR title:         [%s] <summary> (#<issue>)', $next['version']));
 
         return self::OK;
     }
@@ -142,7 +140,12 @@ TXT;
             return self::FAILED;
         }
 
-        $this->line(TitleRules::prTitle($version, $issue['title'], $issue['number']));
+        $title = $issue['milestone'] ?? null;
+        if (! is_string($title) || $title === '') {
+            throw new RuntimeException(sprintf('issue #%d has no milestone title.', $issue['number']));
+        }
+
+        $this->line(Milestones::pullRequestTitle($version, $title));
 
         return self::OK;
     }

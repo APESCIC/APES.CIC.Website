@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string] $BaseUri = "http://apes-cic-website.test"
+    [string] $BaseUri = "https://apes-cic-website.test"
 )
 
 Set-StrictMode -Version Latest
@@ -30,7 +30,7 @@ function Invoke-ApesHttpRequest {
         }
 
         $stream = $response.GetResponseStream()
-        $reader = New-Object System.IO.StreamReader($stream)
+        $reader = New-Object System.IO.StreamReader($stream, [System.Text.Encoding]::UTF8)
 
         $statusCode = [int] $response.StatusCode
         $headers = $response.Headers
@@ -68,7 +68,7 @@ function Invoke-ApesHttpRequest {
         }
 
         $stream = $response.GetResponseStream()
-        $reader = New-Object System.IO.StreamReader($stream)
+        $reader = New-Object System.IO.StreamReader($stream, [System.Text.Encoding]::UTF8)
 
         try {
             $content = $reader.ReadToEnd()
@@ -282,6 +282,15 @@ try {
     $indexLocation = $indexRedirect.Headers["Location"] -replace "^$([regex]::Escape($baseUri))", ""
     if ($indexLocation -ne "/") {
         throw "/index redirect target should be '/' but was '$($indexRedirect.Headers["Location"])'."
+    }
+
+    foreach ($contactCentreRoute in @("/contact-centre", "/contact-centre/")) {
+        $contactCentreRedirect = Invoke-ApesHttpRequest -Uri ($baseUri + $contactCentreRoute) -NoRedirect
+        Assert-ApesStatus -Response $contactCentreRedirect -ExpectedStatusCode 301 -Label $contactCentreRoute
+        $contactCentreLocation = $contactCentreRedirect.Headers["Location"] -replace "^$([regex]::Escape($baseUri))", ""
+        if ($contactCentreLocation -ne "/contact/") {
+            throw "$contactCentreRoute redirect target should be '/contact/' but was '$($contactCentreRedirect.Headers["Location"])'."
+        }
     }
 
     $legacyNewsRoute = "/news/post/Urgent-APES-Must-Relocate-by-3-March-2026/"

@@ -30,7 +30,8 @@
 | `/socials` | `/socials/` | Preserved | Public social-channel route |
 | `/apes-communities` | `/apes-communities/` | Preserved | Public community route |
 | `/staff` | `/staff/` | Preserved | Public volunteer-led team route |
-| `/contact-centre` | `/contact-centre/` | Preserved | Public bridge to external support system |
+| `/contact-centre` | `/contact/` | Redirected | Retired bridge page; contact form and phone numbers now live on `/contact/` |
+| `/contact-centre/` | `/contact/` | Redirected | Retired bridge page; contact form and phone numbers now live on `/contact/` |
 | `/missions/our-main-mission-statement` | `/mission/our-main-mission-statement/` | Redirected | Legacy plural route alias |
 | `/missions/support-ethical-rehabilitation` | `/mission/support-ethical-rehabilitation/` | Redirected | Legacy plural route alias |
 | `/policies/terms-of-service` | `/policies/terms-of-service/` | Preserved | Required policy route |
@@ -63,6 +64,6 @@
 | Boarding portal CTA | `https://petmanager.app/` | External | Transactional booking tool not migrated |
 | Lost and found pet reporting CTA | `https://service.sheltermanager.com/` | External | Transactional reporting tool not migrated |
 | Enterprise mailing list CTA | `https://forms.zohopublic.eu/` | External | Approved third-party sign-up flow |
-| Contact centre CTA | `https://contact.apes.org.uk/` | External | Approved support system |
+| Contact centre CTA | `/contact/` | Redirected | Visitor contact now uses the MyAPES form, live chat and ticket link on `/contact/` |
 | Help centre CTA | `https://help.apes.org.uk/` | External | Approved support system |
 | APES Newsroom CTA | `https://www.apesnews.org.uk/` | External | Central public news destination |

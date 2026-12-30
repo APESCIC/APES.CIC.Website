@@ -2,7 +2,6 @@
   <div class="topbar">
     <div class="topbar-inner">
       <div class="topbar-contact" aria-label="APES contact details">
-        <p><?= apes_render_contact_email_link() ?></p>
         <p><?= apes_render_contact_phone_link() ?></p>
       </div>
       <?php $headerSocialLinks = apes_social_links_for_placement($site['social_profiles'] ?? [], 'header'); ?>
@@ -40,7 +39,12 @@
           <span><?= htmlspecialchars($site['brand']['subtitle'], ENT_QUOTES) ?></span>
         </span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">Menu</button>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Use dark theme">
+          <span data-theme-toggle-label>Dark theme</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">Menu</button>
+      </div>
     </div>
     <button class="nav-overlay" type="button" aria-label="Close menu" hidden data-nav-overlay></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary" aria-labelledby="primary-nav-title">

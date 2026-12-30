@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,6 +25,25 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16x16.png" />
   <link rel="apple-touch-icon" href="assets/favicons/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
+  <script>
+(function () {
+  var theme = "light";
+  try {
+    var stored = window.localStorage.getItem("apes-theme");
+    if (stored === "dark" || stored === "light") {
+      theme = stored;
+    }
+  } catch (error) {
+    theme = "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.style.colorScheme = theme;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute("content", theme === "dark" ? "#102226" : "#008C8C");
+  }
+})();
+  </script>
   <link rel="stylesheet" href="theme/site.css" />
   <script type="application/ld+json">[
     {
@@ -90,7 +109,6 @@
   <div class="topbar">
     <div class="topbar-inner">
       <div class="topbar-contact" aria-label="APES contact details">
-        <p><a href="mailto:info@apes.org.uk" rel="nofollow">info@apes.org.uk</a></p>
         <p><a href="tel:01744374015">01744 374 015</a></p>
       </div>
                     <div class="topbar-social" aria-label="APES social media links">
@@ -133,7 +151,12 @@
           <span>Rescue, rehabilitation, rehoming and public support across the APES network.</span>
         </span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">Menu</button>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Use dark theme">
+          <span data-theme-toggle-label>Dark theme</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">Menu</button>
+      </div>
     </div>
     <button class="nav-overlay" type="button" aria-label="Close menu" hidden data-nav-overlay></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary" aria-labelledby="primary-nav-title">
@@ -568,7 +591,6 @@
 <div class="mini-panel">
   <p class="eyebrow">Contact APES</p>
   <ul class="clean-list">
-    <li><a href="mailto:info@apes.org.uk" rel="nofollow">info@apes.org.uk</a></li>
     <li><a href="tel:01744374015">01744 374 015</a></li>
     <li>40 Morris Street, St Helens, Merseyside, WA9 3EN</li>
   </ul>
@@ -592,15 +614,35 @@
           </div>
           <div class="mini-panel">
             <p class="eyebrow">Need help?</p>
-            <p>Use the APES contact centre or Help Centre if you are unsure which route fits your situation best.</p>
+            <p>Use the APES contact page or Help Centre if you are unsure which route fits your situation best.</p>
             <div class="action-stack">
-                <a class="button button-secondary" href="https://contact.apes.org.uk/" target="_blank" rel="noopener noreferrer">Contact centre</a>
+                <a class="button button-secondary" href="/contact/">Contact APES</a>
                 <a class="button button-secondary" href="https://help.apes.org.uk/" target="_blank" rel="noopener noreferrer">Help Centre</a>
             </div>
           </div>
               </aside>
     </section>
   </main>
+
+  <aside class="gecko-guide" data-gecko-guide aria-labelledby="gecko-guide-title">
+    <div class="gecko-guide__panel" data-gecko-guide-panel>
+      <picture class="gecko-guide__mascot">
+        <source srcset="/assets/mascot/gecko-guide.svg" type="image/svg+xml" />
+        <source srcset="/assets/mascot/gecko-guide-128.webp 128w, /assets/mascot/gecko-guide-256.webp 256w" type="image/webp" sizes="72px" />
+        <img src="/assets/mascot/gecko-guide-128.png" srcset="/assets/mascot/gecko-guide-128.png 128w, /assets/mascot/gecko-guide-256.png 256w" sizes="72px" width="72" height="72" alt="" decoding="async" />
+      </picture>
+      <div class="gecko-guide__copy">
+        <p class="eyebrow">Navigation help</p>
+        <h2 id="gecko-guide-title">Gecko Guide</h2>
+        <p id="gecko-guide-hint">That address is not a current APES page. Try search, the homepage, or the contact page.</p>
+        <div class="gecko-guide__actions">
+          <a class="button button-primary" href="/search/">Show me</a>
+          <button class="button button-secondary gecko-guide__minimize" type="button" data-gecko-guide-minimize hidden>Minimize</button>
+        </div>
+      </div>
+    </div>
+    <button class="gecko-guide__restore button button-secondary" type="button" data-gecko-guide-restore hidden>Show Gecko Guide</button>
+  </aside>
 
   <footer class="site-footer">
   <div class="footer-shell">
@@ -613,8 +655,7 @@
                                                                         <li class="footer-item"><a class="text-link footer-link-tile" href="mission/support-ethical-rehabilitation/index.html">Ethical rehabilitation</a></li>
                                                                         <li class="footer-item"><a class="text-link footer-link-tile" href="the-center/index.html">Visit the centre</a></li>
                                                                         <li class="footer-item"><a class="text-link footer-link-tile" href="opening-times/index.html">Opening times</a></li>
-                                                                        <li class="footer-item"><a class="text-link footer-link-tile" href="contact/index.html">Contact page</a></li>
-                                                                        <li class="footer-item"><a class="text-link footer-link-tile" href="https://contact.apes.org.uk/" target="_blank" rel="noopener noreferrer">Contact centre</a></li>
+                                                                        <li class="footer-item"><a class="text-link footer-link-tile" href="/contact/">Contact page</a></li>
                                     </ul>
         </section>
               <section class="footer-card">
@@ -694,11 +735,11 @@
         <p>Part of Association of Protecting Exotic Species CIC.</p>
         <p>&copy; 2026 Association of Protecting Exotic Species CIC &middot; CIC No: 16253848</p>
         <p>Registered office: 40 Morris Street, St Helens, Merseyside, WA9 3EN</p>
-        <p>Public contact: <a class="footer-inline-link" href="mailto:info@apes.org.uk" rel="nofollow">info@apes.org.uk</a> &middot; <a class="footer-inline-link" href="tel:01744374015">01744 374 015</a></p>
+        <p>Public contact: <a class="footer-inline-link" href="tel:01744374015">01744 374 015</a></p>
       </div>
       <p class="footer-bar__links">
                   <a class="footer-inline-link" href="donate/index.html">Donate</a><span aria-hidden="true"> &middot; </span>                  <a class="footer-inline-link" href="policies/privacy/index.html">Privacy Policy</a><span aria-hidden="true"> &middot; </span>                  <a class="footer-inline-link" href="policies/terms-of-service/index.html">Terms of Service</a><span aria-hidden="true"> &middot; </span>                  <a class="footer-inline-link" href="change-log-hub/index.html">Change Log Hub</a>              </p>
-      <p class="footer-bar__version">Website version: <a class="footer-inline-link" href="change-log-hub/index.html">APES CIC v4.0.1b</a> &middot; Change Log Hub</p>
+      <p class="footer-bar__version">Website version: <a class="footer-inline-link" href="change-log-hub/index.html">APES CIC v4.2.0</a> &middot; Change Log Hub</p>
     </div>
   </div>
 </footer>

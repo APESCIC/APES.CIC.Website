@@ -161,7 +161,6 @@ if (!function_exists('apes_current_page')) {
 <div class="mini-panel">
   <p class="eyebrow">Contact APES</p>
   <ul class="clean-list">
-    <li><?= apes_render_contact_email_link() ?></li>
     <li><?= apes_render_contact_phone_link() ?></li>
     <li><?= htmlspecialchars((string) ($site['postal_address_display'] ?? APES_POSTAL_ADDRESS_DISPLAY), ENT_QUOTES) ?></li>
   </ul>

@@ -4,7 +4,6 @@ declare(strict_types=1);
 const APES_FALLBACK_VERSION = 'v4.1.4';
 const APES_SITE_NAME = 'Association of Protecting Exotic Species CIC';
 const APES_CIC_NUMBER = '16253848';
-const APES_CONTACT_EMAIL = 'info@apes.org.uk';
 const APES_CONTACT_PHONE = '01744 374 015';
 const APES_CONTACT_PHONE_TEL = '01744374015';
 const APES_SHELTER_PHONE = '0300 302 0227';
@@ -238,14 +237,6 @@ function apes_page_is_indexable(array $page): bool
     return !str_contains($robots, 'noindex') && $httpStatus < 400;
 }
 
-function apes_render_contact_email_link(string $class = ''): string
-{
-    $email = htmlspecialchars(APES_CONTACT_EMAIL, ENT_QUOTES);
-    $classAttr = $class === '' ? '' : ' class="' . htmlspecialchars($class, ENT_QUOTES) . '"';
-
-    return '<a' . $classAttr . ' href="mailto:' . $email . '" rel="nofollow">' . $email . '</a>';
-}
-
 function apes_render_contact_phone_link(string $class = ''): string
 {
     return apes_render_tel_link(APES_CONTACT_PHONE, APES_CONTACT_PHONE_TEL, $class);
@@ -344,7 +335,6 @@ function apes_site_data(): array
         'site_name' => APES_SITE_NAME,
         'site_short_name' => 'APES CIC',
         'cic_number' => APES_CIC_NUMBER,
-        'contact_email' => APES_CONTACT_EMAIL,
         'contact_phone' => APES_CONTACT_PHONE,
         'contact_phone_display' => APES_CONTACT_PHONE,
         'contact_phone_tel' => APES_CONTACT_PHONE_TEL,

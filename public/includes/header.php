@@ -2,7 +2,6 @@
   <div class="topbar">
     <div class="topbar-inner">
       <div class="topbar-contact" aria-label="APES contact details">
-        <p><?= apes_render_contact_email_link() ?></p>
         <p><?= apes_render_contact_phone_link() ?></p>
       </div>
       <?php $headerSocialLinks = apes_social_links_for_placement($site['social_profiles'] ?? [], 'header'); ?>

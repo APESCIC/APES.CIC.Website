@@ -253,6 +253,16 @@ function apes_render_tel_link(string $display, string $tel, string $class = ''):
 
 function apes_myapes_contact_email_enabled(): bool
 {
+    $override = getenv('APES_MYAPES_CONTACT_EMAIL_ENABLED');
+
+    if ($override === '1' || $override === 'true') {
+        return true;
+    }
+
+    if ($override === '0' || $override === 'false') {
+        return false;
+    }
+
     return APES_MYAPES_CONTACT_EMAIL_ENABLED;
 }
 

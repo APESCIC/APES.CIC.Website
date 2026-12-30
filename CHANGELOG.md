@@ -2,6 +2,38 @@
 
 Track every major release for this website, including updates, fixes, compliance changes, and user-facing improvements.
 
+## [4.1.4] - 2026-12-30
+
+<span class="pill pill-version">Version v4.1.4</span>
+<span class="pill pill-status">Dev</span>
+<span class="pill pill-type">Fixed</span>
+
+### Summary
+
+Maintenance release. Fixes `scripts/herd-setup.ps1` so PHP 8.4 isolation sticks after linking the site in Laravel Herd.
+
+### Detailed changes
+
+- `herd isolate` now passes `--site=<project>` from `docs/herd/profile.json` and stops the script if isolate fails (issue #38).
+
+### Affected areas
+
+- Website: www.apes.org.uk
+- Page or route: footer version only
+- Public impact: none beyond the version label
+- Internal impact: issue #38
+
+### Version decision
+
+- Previous version: v4.1.3
+- New version: v4.1.4 (Dev is carried by the milestone title)
+- Version type: patch
+
+### Validation
+
+- Checks run: `scripts/herd-setup.ps1`, `herd site:info --json` (PHP 8.4 isolated), Herd preview at `http://apes-cic-website.test`
+- Rollback notes: deploy the previous tag with `gh workflow run deploy-cloudron.yml -f tag=v4.1.3`.
+
 ## [4.1.3] - 2026-12-30
 
 <span class="pill pill-version">Version v4.1.3</span>

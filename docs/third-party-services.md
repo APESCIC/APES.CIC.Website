@@ -6,7 +6,7 @@
 | APES Pet Care Clinic | `https://www.apespetcare.org.uk/` | Linked service website | Main nav and content | New tab preferred | External service manages its own flows | Kept external |
 | APES Shop | `https://www.apesshop.co.uk/` | Online shop | Pet Shop content | New tab preferred | External checkout and customer data | Kept external |
 | APES donor route | `https://www.apesdonor.social/` | Donation journey | Donate page and footer-linked journey | Same tab acceptable, new tab also acceptable | Yes | Kept external |
-| Contact centre | `https://contact.apes.org.uk/` | General enquiries | Contact page and footer | Same tab acceptable | Yes | Kept external |
+| Contact centre | `https://contact.apes.org.uk/` | Former general-enquiry bridge | Retired from visitor routes except retained `/24-7-services/` content | Same tab acceptable | Yes | Visitor links now go to `/contact/` |
 | Help centre | `https://help.apes.org.uk/` | Support content | Contact page and footer | Same tab acceptable | Possible | Kept external |
 | Shelter Manager | `https://service.sheltermanager.com/` | Lost and found pet reporting | Service content | Same tab acceptable | Yes | Kept external |
 | PetManager | `https://petmanager.app/` | Boarding bookings | Boarding page | Same tab acceptable | Yes | Kept external |

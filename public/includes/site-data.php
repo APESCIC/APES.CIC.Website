@@ -495,7 +495,7 @@ function apes_site_data(): array
                 'recommendation_title' => 'Shelter and surrender support',
                 'description' => 'Start with the APES Shelter & Rescue surrender route so APES can separate owner surrender from stray or emergency cases.',
                 'primary' => ['label' => 'Start surrender route', 'href' => 'https://www.apesshelter.org.uk/', 'external' => true],
-                'secondary' => ['label' => 'Contact the contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true],
+                'secondary' => ['label' => 'Contact APES', 'href' => '/contact/'],
                 'alternatives' => [
                     ['label' => 'Read 24/7 services guidance', 'href' => '/24-7-services/'],
                     ['label' => 'Open Help Centre', 'href' => 'https://help.apes.org.uk/', 'external' => true],
@@ -572,7 +572,7 @@ function apes_site_data(): array
                 'primary' => ['label' => 'Read urgent guidance', 'href' => '/24-7-services/'],
                 'secondary' => ['label' => 'Contact APES', 'href' => '/contact/'],
                 'alternatives' => [
-                    ['label' => 'Open contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true],
+                    ['label' => 'Contact APES', 'href' => '/contact/'],
                     ['label' => 'Visit opening times', 'href' => '/opening-times/'],
                 ],
                 'note' => 'Do not rely on routine forms alone for immediate danger, injury, traffic risk or public-safety incidents.',
@@ -679,7 +679,6 @@ function apes_site_data(): array
                     ['label' => 'Visit the centre', 'href' => '/the-center/'],
                     ['label' => 'Opening times', 'href' => '/opening-times/'],
                     ['label' => 'Contact page', 'href' => '/contact/'],
-                    ['label' => 'Contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true],
                 ],
             ],
             [
@@ -1178,7 +1177,7 @@ HTML,
   </div>
   <div class="action-row">
     <a class="button button-primary" href="/contact/">Contact APES</a>
-    <a class="button button-secondary" href="https://contact.apes.org.uk/" target="_blank" rel="noreferrer">Open contact centre</a>
+    <a class="button button-secondary" href="/contact/">Contact APES</a>
   </div>
 </section>
 
@@ -1705,7 +1704,7 @@ HTML,
                 'related_links' => [
                     ['label' => 'Volunteer application form', 'href' => 'https://service.sheltermanager.com/asmservice?account=apes&method=online_form_html&formid=72', 'external' => true],
                     ['label' => 'Thank you and interview booking', 'href' => '/messages/vol-stu-application-thank-you/'],
-                    ['label' => 'Contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true],
+                    ['label' => 'Contact page', 'href' => '/contact/'],
                     ['label' => 'Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true],
                 ],
             ],
@@ -1731,7 +1730,7 @@ HTML,
                 'related_links' => [
                     ['label' => 'Volunteer and student placements', 'href' => '/volunteer/'],
                     ['label' => 'Volunteer application form', 'href' => 'https://service.sheltermanager.com/asmservice?account=apes&method=online_form_html&formid=72', 'external' => true],
-                    ['label' => 'Contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true],
+                    ['label' => 'Contact page', 'href' => '/contact/'],
                     ['label' => 'Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true],
                 ],
             ],

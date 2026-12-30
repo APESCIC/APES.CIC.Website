@@ -284,6 +284,15 @@ try {
         throw "/index redirect target should be '/' but was '$($indexRedirect.Headers["Location"])'."
     }
 
+    foreach ($contactCentreRoute in @("/contact-centre", "/contact-centre/")) {
+        $contactCentreRedirect = Invoke-ApesHttpRequest -Uri ($baseUri + $contactCentreRoute) -NoRedirect
+        Assert-ApesStatus -Response $contactCentreRedirect -ExpectedStatusCode 301 -Label $contactCentreRoute
+        $contactCentreLocation = $contactCentreRedirect.Headers["Location"] -replace "^$([regex]::Escape($baseUri))", ""
+        if ($contactCentreLocation -ne "/contact/") {
+            throw "$contactCentreRoute redirect target should be '/contact/' but was '$($contactCentreRedirect.Headers["Location"])'."
+        }
+    }
+
     $legacyNewsRoute = "/news/post/Urgent-APES-Must-Relocate-by-3-March-2026/"
     $legacyRedirect = Invoke-ApesHttpRequest -Uri ($baseUri + $legacyNewsRoute) -NoRedirect
     Assert-ApesStatus -Response $legacyRedirect -ExpectedStatusCode 301 -Label $legacyNewsRoute

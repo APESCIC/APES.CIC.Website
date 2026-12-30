@@ -20,6 +20,9 @@ RewriteRule ^scripts/ - [F,L]
 # Normalise the old /index route to the homepage.
 RewriteRule ^index/?$ / [R=301,L]
 
+# Retire the contact-centre bridge now that /contact/ holds the form and phone numbers.
+RewriteRule ^contact-centre/?$ /contact/ [R=301,L]
+
 # Legacy mission aliases still seen on the live site.
 RewriteRule ^missions/our-main-mission-statement/?$ /mission/our-main-mission-statement/ [R=301,L]
 RewriteRule ^missions/support-ethical-rehabilitation/?$ /mission/support-ethical-rehabilitation/ [R=301,L]

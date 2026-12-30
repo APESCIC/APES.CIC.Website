@@ -1,0 +1,75 @@
+.gecko-guide {
+  width: var(--site-width);
+  margin: 0 auto 1.5rem;
+  padding: 0 1rem;
+}
+
+.gecko-guide__panel,
+.gecko-guide__restore {
+  background: var(--apes-surface);
+  border: 1px solid var(--apes-border);
+  border-radius: var(--radius-large);
+  box-shadow: var(--apes-shadow);
+}
+
+.gecko-guide__panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.15rem;
+}
+
+.gecko-guide__mascot,
+.gecko-guide__mascot img {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.gecko-guide__copy h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+.gecko-guide__copy p {
+  margin: 0 0 0.85rem;
+}
+
+.gecko-guide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.gecko-guide__minimize,
+.gecko-guide__restore {
+  min-height: var(--touch-min);
+}
+
+.gecko-guide__restore {
+  width: 100%;
+  padding: 0.75rem 1rem;
+}
+
+.gecko-guide.is-minimized .gecko-guide__panel {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .gecko-guide__panel {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gecko-guide,
+  .gecko-guide * {
+    transition: none;
+  }
+}
+
+html[data-theme="dark"] .gecko-guide__panel,
+html[data-theme="dark"] .gecko-guide__restore {
+  background: var(--apes-surface-strong);
+}

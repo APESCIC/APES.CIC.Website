@@ -737,6 +737,8 @@ if ($breadcrumb_schema !== null) {
     </section>
   </main>
 
+  <?php require __DIR__ . '/gecko-guide.php'; ?>
+
   <?php require __DIR__ . '/footer.php'; ?>
 </body>
 </html>

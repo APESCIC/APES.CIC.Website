@@ -624,6 +624,26 @@
     </section>
   </main>
 
+  <aside class="gecko-guide" data-gecko-guide aria-labelledby="gecko-guide-title">
+    <div class="gecko-guide__panel" data-gecko-guide-panel>
+      <picture class="gecko-guide__mascot">
+        <source srcset="/assets/mascot/gecko-guide.svg" type="image/svg+xml" />
+        <source srcset="/assets/mascot/gecko-guide-128.webp 128w, /assets/mascot/gecko-guide-256.webp 256w" type="image/webp" sizes="72px" />
+        <img src="/assets/mascot/gecko-guide-128.png" srcset="/assets/mascot/gecko-guide-128.png 128w, /assets/mascot/gecko-guide-256.png 256w" sizes="72px" width="72" height="72" alt="" decoding="async" />
+      </picture>
+      <div class="gecko-guide__copy">
+        <p class="eyebrow">Navigation help</p>
+        <h2 id="gecko-guide-title">Gecko Guide</h2>
+        <p id="gecko-guide-hint">The page could not be shown just now. Try the homepage, or use the contact page if you still need help.</p>
+        <div class="gecko-guide__actions">
+          <a class="button button-primary" href="/">Show me</a>
+          <button class="button button-secondary gecko-guide__minimize" type="button" data-gecko-guide-minimize hidden>Minimize</button>
+        </div>
+      </div>
+    </div>
+    <button class="gecko-guide__restore button button-secondary" type="button" data-gecko-guide-restore hidden>Show Gecko Guide</button>
+  </aside>
+
   <footer class="site-footer">
   <div class="footer-shell">
     <div class="footer-grid">

@@ -24,4 +24,5 @@
 @import url("./utilities/screen-reader.css");
 @import url("./responsive/navigation.css");
 @import url("./layouts/gecko-guide.css");
+@import url("./components/gecko-guide-mascot.css");
 @import url("./utilities/theme-modes.css");

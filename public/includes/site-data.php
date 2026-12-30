@@ -4489,6 +4489,195 @@ function apes_route_map(): array
     return $map;
 }
 
+/**
+ * @return array{title: string, body: string, href: string, label: string}
+ */
+function apes_gecko_guide_for_page(string $pageKey): array
+{
+    $fallback = [
+        'title' => 'Gecko Guide',
+        'body' => 'Use the main navigation, site search or the contact page if you need help finding the right APES journey.',
+        'href' => '/contact/',
+        'label' => 'Show me',
+    ];
+
+    $hints = [
+        'home' => [
+            'body' => 'Start with the route finder on this page, or open the Services hub if you already know which APES team you need.',
+            'href' => '/services/',
+        ],
+        'services' => [
+            'body' => 'The Services hub groups rescue, care, boarding, education and lost-and-found routes. Choose the closest match, then read that page before you get in touch.',
+            'href' => '/bookings/',
+        ],
+        'lost-n-found-pets' => [
+            'body' => 'Use the lost and found guidance on this page. If the animal is unsafe or the situation is urgent, read the 24/7 services page next.',
+            'href' => '/24-7-services/',
+        ],
+        '24-7-services' => [
+            'body' => 'This page explains urgent and out-of-hours guidance. For a non-urgent message, use the contact page form, live chat or phone numbers.',
+            'href' => '/contact/',
+        ],
+        'pet-boarding' => [
+            'body' => 'Boarding uses the approved external booking route. Check the Bookings page for the other care and visit journeys.',
+            'href' => '/bookings/',
+        ],
+        'animal-therapy' => [
+            'body' => 'Therapy sessions are arranged through APES. Use Bookings or the contact page rather than arriving unannounced.',
+            'href' => '/bookings/',
+        ],
+        'educational-visits' => [
+            'body' => 'Educational visits are booked in advance. Open Bookings to find the visit route that matches your group.',
+            'href' => '/bookings/',
+        ],
+        'bookings' => [
+            'body' => 'This page lists the current booking routes. If none of them fit, use the contact page form or phone numbers.',
+            'href' => '/contact/',
+        ],
+        'donate' => [
+            'body' => 'This is the main donation route. Fundraising priorities, animal causes and the Help Us Move appeal are linked from Support APES.',
+            'href' => '/donating/fundraising/',
+        ],
+        'fundraising' => [
+            'body' => 'These are the current operational priorities. You can donate from the Donate page or look at other support routes.',
+            'href' => '/donate/',
+        ],
+        'animal-causes' => [
+            'body' => 'Animal causes sit alongside the main Donate page. Choose a cause here, or give through the general donation route.',
+            'href' => '/donate/',
+        ],
+        'help-us-move' => [
+            'body' => 'This appeal supports relocation and continuity of care. You can donate or read how else to support APES.',
+            'href' => '/donate/',
+        ],
+        'apes-pet-shop' => [
+            'body' => 'The pet shop is a connected fundraising route. The Donate page remains the main way to support rescue work.',
+            'href' => '/donate/',
+        ],
+        'mailing-lists' => [
+            'body' => 'Mailing-list routes are for updates. News and organisation notices now live in APES Newsroom.',
+            'href' => '/news/',
+        ],
+        'enterprise-mailing-list' => [
+            'body' => 'This route is for partner and enterprise interest. Public updates still go through APES Newsroom.',
+            'href' => '/news/',
+        ],
+        'sponsors' => [
+            'body' => 'Sponsor and partner information is here. If you want to offer support, use Donate or the enterprise mailing-list route.',
+            'href' => '/enterprise-mailing-list/',
+        ],
+        'volunteer' => [
+            'body' => 'Read the volunteer and placement guidance on this page before you apply. Interview booking links appear after a successful application.',
+            'href' => '/contact/',
+        ],
+        'application-thank-you' => [
+            'body' => 'Use the interview booking links on this page if they match your application. Other questions can go through the contact page.',
+            'href' => '/contact/',
+        ],
+        'our-main-mission-statement' => [
+            'body' => 'This page explains the APES mission. About APES and the rescue services pages show how that mission is put into practice.',
+            'href' => '/about-us/',
+        ],
+        'support-ethical-rehabilitation' => [
+            'body' => 'This page covers rehabilitation standards. Adoption and re-homing policies explain the public placement routes.',
+            'href' => '/policies/adoption-policy/',
+        ],
+        'the-center' => [
+            'body' => 'Check opening times before you visit. Appointment-based attendance should be confirmed through the contact page.',
+            'href' => '/opening-times/',
+        ],
+        'opening-times' => [
+            'body' => 'Opening times are listed here. For urgent or out-of-hours questions, read the 24/7 services guidance.',
+            'href' => '/24-7-services/',
+        ],
+        'about-us' => [
+            'body' => 'About APES introduces the organisation. Services, policies and the contact page cover the main public journeys.',
+            'href' => '/services/',
+        ],
+        'socials' => [
+            'body' => 'These are follow links for public updates. To send APES a message, use the contact page rather than a social comment.',
+            'href' => '/contact/',
+        ],
+        'apes-communities' => [
+            'body' => 'Community spaces are for updates and discussion. Service questions still belong on the contact page.',
+            'href' => '/contact/',
+        ],
+        'staff' => [
+            'body' => 'This page introduces the public team overview. Volunteer routes and contact details are on their own pages.',
+            'href' => '/volunteer/',
+        ],
+        'policies' => [
+            'body' => 'The policies hub lists welfare and website policies. Privacy, terms and cookies each have their own page.',
+            'href' => '/policies/privacy/',
+        ],
+        'privacy' => [
+            'body' => 'This is the privacy policy. Cookie guidance and the terms of service sit alongside it in the policies hub.',
+            'href' => '/policies/cookies/',
+        ],
+        'terms-of-service' => [
+            'body' => 'These are the website terms. Privacy and cookie guidance explain how information and browser storage are handled.',
+            'href' => '/policies/privacy/',
+        ],
+        'cookies' => [
+            'body' => 'Cookie guidance is here. The privacy policy covers personal information, including the contact form.',
+            'href' => '/policies/privacy/',
+        ],
+        'adoption-policy' => [
+            'body' => 'Read this policy before starting an adoption. The Shelter and Rescue site holds the current adoptable animals.',
+            'href' => '/policies/',
+        ],
+        're-homing-policy' => [
+            'body' => 'This policy explains re-homing checks. If you can no longer care for a pet, start with the Services hub rather than a general message.',
+            'href' => '/services/',
+        ],
+        'euthanasia-policy' => [
+            'body' => 'This welfare policy is for reference. Urgent animal concerns should use the 24/7 services guidance.',
+            'href' => '/24-7-services/',
+        ],
+        'contact' => [
+            'body' => 'Use the form, live chat, ticket link or the labelled phone numbers on this page. Help Centre articles stay available if you want to look something up first.',
+            'href' => 'https://help.apes.org.uk/',
+        ],
+        'contact-centre' => [
+            'body' => 'The contact page now holds the form, live chat and phone numbers.',
+            'href' => '/contact/',
+        ],
+        'search' => [
+            'body' => 'Search works best with a short term such as donate, volunteer or policy. The Services hub is a good next step if you are still choosing a route.',
+            'href' => '/services/',
+        ],
+        'news' => [
+            'body' => 'News now lives in APES Newsroom. This page explains the hand-off and keeps the older news routes moving.',
+            'href' => 'https://www.apesnews.org.uk/',
+        ],
+        'change-log-hub' => [
+            'body' => 'The Change Log Hub records website releases. Use the main navigation to return to public services and support pages.',
+            'href' => '/',
+        ],
+        'error-403' => [
+            'body' => 'That page is not available. Return home or use the contact page if you were expecting a public APES route.',
+            'href' => '/',
+        ],
+        'error-404' => [
+            'body' => 'That address is not a current APES page. Try search, the homepage, or the contact page.',
+            'href' => '/search/',
+        ],
+        'error-500' => [
+            'body' => 'The page could not be shown just now. Try the homepage, or use the contact page if you still need help.',
+            'href' => '/',
+        ],
+    ];
+
+    $hint = $hints[$pageKey] ?? [];
+
+    return [
+        'title' => $fallback['title'],
+        'body' => (string) ($hint['body'] ?? $fallback['body']),
+        'href' => (string) ($hint['href'] ?? $fallback['href']),
+        'label' => $fallback['label'],
+    ];
+}
+
 function apes_path_from_request_uri(string $requestUri): string
 {
     $path = parse_url($requestUri, PHP_URL_PATH) ?: '/';

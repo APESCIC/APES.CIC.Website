@@ -30,7 +30,7 @@ function Invoke-ApesHttpRequest {
         }
 
         $stream = $response.GetResponseStream()
-        $reader = New-Object System.IO.StreamReader($stream)
+        $reader = New-Object System.IO.StreamReader($stream, [System.Text.Encoding]::UTF8)
 
         $statusCode = [int] $response.StatusCode
         $headers = $response.Headers
@@ -68,7 +68,7 @@ function Invoke-ApesHttpRequest {
         }
 
         $stream = $response.GetResponseStream()
-        $reader = New-Object System.IO.StreamReader($stream)
+        $reader = New-Object System.IO.StreamReader($stream, [System.Text.Encoding]::UTF8)
 
         try {
             $content = $reader.ReadToEnd()

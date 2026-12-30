@@ -290,7 +290,7 @@ function apes_privacy_contact_email_note_html(): string
 
 function apes_contact_noscript_html(): string
 {
-    $ticket = '<a href="https://myaccount.myapes.me.uk/open-a-ticket">Open a ticket | MyAPES Account</a>';
+    $ticket = '<a class="text-link" href="https://myaccount.myapes.me.uk/open-a-ticket">Open a ticket | MyAPES Account</a>';
     $email = apes_myapes_contact_email_enabled()
         ? ' You can also email ' . apes_render_myapes_contact_email_link() . '.'
         : '';

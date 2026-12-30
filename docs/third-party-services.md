@@ -29,3 +29,5 @@
 
 - The rebuild intentionally keeps transactional, support and community tooling outside the Cloudron LAMP site unless APES later requests a local replacement.
 - External services that may process personal data are documented here so the rebuilt site does not introduce an unreviewed local data-capture backend.
+- The MyAPES contact form on `/contact/` loads `https://myaccount.myapes.me.uk/embed/forms/loader.js` and frames the MyAPES ticket form. If a Content-Security-Policy is added later, allow `https://myaccount.myapes.me.uk` in `script-src`, `frame-src` and `connect-src`, and keep Chatwoot working.
+- Existing `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin` stay in `public/.htaccess`. No full CSP is added in this change.

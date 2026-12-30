@@ -84,7 +84,7 @@ Shipping follows Cursor's `github-milestone-completion` and `ship-gate` skills. 
 | Deploys | The release tag (never a branch) |
 | Auto-deploy couplings | None: publishing the Release does not deploy |
 | Health URL | `https://www.apes.org.uk/VERSION` |
-| Version field | The whole response body (for example `4.1.2`) |
+| Version field | The whole response body (for example `4.1.3`) |
 | Secrets live in | APES Vault (never commit secrets) |
 
 ## Decisions and gotchas

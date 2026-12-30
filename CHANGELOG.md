@@ -2,6 +2,40 @@
 
 Track every major release for this website, including updates, fixes, compliance changes, and user-facing improvements.
 
+## [4.1.3] - 2026-12-30
+
+<span class="pill pill-version">Version v4.1.3</span>
+<span class="pill pill-status">Dev</span>
+<span class="pill pill-type">Changed</span>
+
+### Summary
+
+Maintenance release. Published tags can now be deployed to Cloudron from GitHub Actions, and the four images that previously lived only on the live site are in the repository.
+
+### Detailed changes
+
+- `.github/workflows/deploy-cloudron.yml` deploys a published `vX.Y.Z` tag: backup, upload `public/`, swap, and check `https://www.apes.org.uk/VERSION`.
+- Shipping docs now name that Actions workflow as the deploy command.
+- The four live-only images (`APES Logo v2.png`, `APES_logo_3D_440x250.png`, `corplogo.png`, `desktop.png`) are in `public/` so a folder-swap deploy does not remove them (issue #31).
+
+### Affected areas
+
+- Website: www.apes.org.uk
+- Page or route: footer version, plus the four previously live-only image URLs
+- Public impact: version label; the four images remain available after deploy
+- Internal impact: issues #43 and #31
+
+### Version decision
+
+- Previous version: v4.1.2
+- New version: v4.1.3 (Dev is carried by the milestone title)
+- Version type: patch
+
+### Validation
+
+- Checks run: `php scripts/check-site.php`, PHP lint, CI on the milestone pull request, and the Herd preview. Local image URLs returned HTTP 200.
+- Rollback notes: deploy the previous tag with `gh workflow run deploy-cloudron.yml -f tag=v4.1.2`.
+
 ## [4.1.2] - 2026-11-14
 
 <span class="pill pill-version">Version v4.1.2</span>

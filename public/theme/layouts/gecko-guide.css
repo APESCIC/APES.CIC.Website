@@ -5,6 +5,10 @@ html:not([data-theme]) {
   color-scheme: light;
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 body {
   font-family: var(--font-sans);
   color: var(--apes-text);

@@ -18,7 +18,8 @@
   border: 1px solid var(--apes-border);
   padding: 0.95rem 1rem;
   font: inherit;
-  background: #fff;
+  background: var(--apes-surface-strong);
+  color: var(--apes-text);
 }
 
 .release-tools {

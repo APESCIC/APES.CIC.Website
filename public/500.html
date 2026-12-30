@@ -25,6 +25,25 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16x16.png" />
   <link rel="apple-touch-icon" href="assets/favicons/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
+  <script>
+(function () {
+  var theme = "light";
+  try {
+    var stored = window.localStorage.getItem("apes-theme");
+    if (stored === "dark" || stored === "light") {
+      theme = stored;
+    }
+  } catch (error) {
+    theme = "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.style.colorScheme = theme;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute("content", theme === "dark" ? "#102226" : "#008C8C");
+  }
+})();
+  </script>
   <link rel="stylesheet" href="theme/site.css" />
   <script type="application/ld+json">[
     {
@@ -133,7 +152,12 @@
           <span>Rescue, rehabilitation, rehoming and public support across the APES network.</span>
         </span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">Menu</button>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Use dark theme">
+          <span data-theme-toggle-label>Dark theme</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">Menu</button>
+      </div>
     </div>
     <button class="nav-overlay" type="button" aria-label="Close menu" hidden data-nav-overlay></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary" aria-labelledby="primary-nav-title">

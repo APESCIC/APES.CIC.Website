@@ -40,7 +40,12 @@
           <span><?= htmlspecialchars($site['brand']['subtitle'], ENT_QUOTES) ?></span>
         </span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">Menu</button>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Use dark theme">
+          <span data-theme-toggle-label>Dark theme</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">Menu</button>
+      </div>
     </div>
     <button class="nav-overlay" type="button" aria-label="Close menu" hidden data-nav-overlay></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary" aria-labelledby="primary-nav-title">

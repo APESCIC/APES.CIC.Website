@@ -26,7 +26,7 @@
 .sponsor-card {
   border: 1px solid var(--apes-border);
   border-radius: var(--radius-large);
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--apes-surface);
   box-shadow: var(--apes-shadow);
 }
 
@@ -34,9 +34,9 @@
   align-self: start;
   padding: clamp(1.6rem, 3vw, 2.6rem);
   background:
-    linear-gradient(150deg, rgba(0, 95, 95, 0.96), rgba(0, 140, 140, 0.92)),
+    linear-gradient(150deg, var(--apes-hero-from), var(--apes-hero-to)),
     var(--apes-deep-teal);
-  color: #fff;
+  color: var(--apes-on-primary);
 }
 
 .hero-panel--media {

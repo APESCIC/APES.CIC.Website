@@ -66,8 +66,9 @@
 }
 
 .button-primary {
-  background: var(--apes-donation-coral);
-  color: #fff;
+  background: var(--apes-primary-teal);
+  color: var(--apes-on-primary);
+  border-color: var(--apes-deep-teal);
 }
 
 .button-secondary,

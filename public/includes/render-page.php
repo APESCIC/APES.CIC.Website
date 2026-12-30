@@ -570,7 +570,7 @@ if ($breadcrumb_schema !== null) {
     $schema_graph[] = $breadcrumb_schema;
 }
 ?><!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />

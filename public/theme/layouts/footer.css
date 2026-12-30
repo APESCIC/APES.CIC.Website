@@ -1,6 +1,6 @@
 .site-footer {
   margin-top: 2rem;
-  background: linear-gradient(180deg, #053629, #042a20);
+  background: linear-gradient(180deg, var(--apes-footer-from), var(--apes-footer-to));
   color: #fff;
   padding: 2.5rem 0 1.8rem;
 }

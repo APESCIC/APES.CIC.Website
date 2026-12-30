@@ -277,6 +277,17 @@ function apes_contact_optional_email_html(): string
     return '<p>You can also use the form or email us at ' . apes_render_myapes_contact_email_link() . '.</p>';
 }
 
+function apes_privacy_contact_email_note_html(): string
+{
+    $contact = '<a href="/contact/">contact page</a>';
+
+    if (apes_myapes_contact_email_enabled()) {
+        return '<p>People can use the contact options listed on the ' . $contact . '. When that page shows an email address, personal data sent to the address by email is handled as a contact enquiry. This policy does not publish the address.</p>';
+    }
+
+    return '<p>People can use the contact options listed on the ' . $contact . '. This policy does not offer or publish an email address while that route is switched off.</p>';
+}
+
 function apes_contact_noscript_html(): string
 {
     $ticket = '<a href="https://myaccount.myapes.me.uk/open-a-ticket">Open a ticket | MyAPES Account</a>';
@@ -2396,7 +2407,7 @@ HTML,
     <h2>15. Contact information</h2>
     <ul class="clean-list">
       <li>Address: 40 Morris Street, St Helens, Merseyside, WA9 3EN</li>
-      <li>Email: legal@apes.org.uk</li>
+      <li>Contact form: <a class="text-link" href="/contact/">Contact APES</a></li>
       <li>Phone: 01744 374 015</li>
     </ul>
   </article>
@@ -2507,6 +2518,8 @@ HTML,
     <h2>2. Information we collect</h2>
     <p>The public policy says APES may collect personal information such as name, email, postal address, phone number, payment details handled by a secure payment partner, and account credentials where accounts exist.</p>
     <p>It also describes non-personal information such as browser type, operating system, IP address, device details and website usage data.</p>
+    <p>Messages sent through the contact form on the <a class="text-link" href="/contact/">contact page</a> are processed by MyAPES. MyAPES acts as the processor for those contact form submissions.</p>
+    [[PRIVACY_CONTACT_EMAIL_NOTE]]
   </article>
   <article class="policy-block">
     <h2>3. How APES uses information</h2>
@@ -2528,7 +2541,7 @@ HTML,
   </article>
   <article class="policy-block">
     <h2>6. Third-party services</h2>
-    <p>APES works with third-party services such as Stripe for secure payment handling, and those providers have their own privacy policies.</p>
+    <p>APES works with third-party services such as Stripe for secure payment handling, and those providers have their own privacy policies. Contact form submissions from the <a class="text-link" href="/contact/">contact page</a> are handled by MyAPES as processor. Live chat is provided by Chatwoot.</p>
   </article>
   <article class="policy-block">
     <h2>7. Data security</h2>
@@ -2554,9 +2567,10 @@ HTML,
     <h2>12. Contact information</h2>
     <ul class="clean-list">
       <li>Address: 40 Morris Street, St Helens, Merseyside, WA9 3EN</li>
-      <li>Email: legal@apes.org.uk</li>
+      <li>Contact form: <a class="text-link" href="/contact/">Contact APES</a></li>
       <li>Phone: 01744 374 015</li>
     </ul>
+    [[PRIVACY_CONTACT_EMAIL_NOTE]]
   </article>
 </section>
 HTML,
@@ -2707,6 +2721,14 @@ HTML,
   <article class="policy-block">
     <h2>Cookie use</h2>
     <p>The current public privacy wording says APES may use cookies and similar tracking technologies to support website operation and hold certain information.</p>
+  </article>
+  <article class="policy-block">
+    <h2>Embedded form and live chat</h2>
+    <p>The <a class="text-link" href="/contact/">contact page</a> embeds the MyAPES contact form in an iframe and loads the Chatwoot live chat widget. Those services may use their own cookies or similar storage under their own policies.</p>
+  </article>
+  <article class="policy-block">
+    <h2>Light and dark theme preference</h2>
+    <p>If you choose light or dark theme, the website stores that preference in this browser only. The stored value contains no personal data and is not transmitted to APES. Clearing site data returns the first-visit default of light.</p>
   </article>
   <article class="policy-block">
     <h2>Browser controls</h2>

@@ -424,6 +424,10 @@ if (!function_exists('apes_current_page')) {
             $replacements['[[CONTACT_NOSCRIPT]]'] = apes_contact_noscript_html();
         }
 
+        if (str_contains($bodyHtml, '[[PRIVACY_CONTACT_EMAIL_NOTE]]')) {
+            $replacements['[[PRIVACY_CONTACT_EMAIL_NOTE]]'] = apes_privacy_contact_email_note_html();
+        }
+
         if (str_contains($bodyHtml, '[[CONTACT_PHONE_LINKS]]')) {
             $replacements['[[CONTACT_PHONE_LINKS]]'] = '<ul class="clean-list">'
                 . '<li>APES CIC: ' . apes_render_contact_phone_link() . '</li>'

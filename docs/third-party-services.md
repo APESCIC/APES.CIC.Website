@@ -15,6 +15,9 @@
 | APES Newsroom | `https://www.apesnews.org.uk/` | Central public news destination | Nav, bridge pages and update CTAs | Same tab acceptable | Low | Kept external |
 | APES Social | `https://social.apes.org.uk/` | Community or social route | Homepage and footer context | New tab preferred | Possible | Kept external |
 | MyAPES | `https://www.myapes.me.uk/` | Portal or member-facing area | Legacy connected-service context | New tab preferred | Yes | Kept external |
+| MyAPES contact form | `https://myaccount.myapes.me.uk/embed/forms/loader.js` | Embedded public enquiry form | `/contact/` | Same tab | Yes | MyAPES is the processor for contact form submissions |
+| MyAPES ticket | `https://myaccount.myapes.me.uk/open-a-ticket` | Account ticket route | Contact page | New tab preferred | Yes | Kept external |
+| Chatwoot | `https://chatwoot.workspace.apes.org.uk` | Live chat | Shared footer loader | Same tab | Yes | Kept external |
 | Network status | `https://ourstatus.apes.org.uk/` | Operational status route | Connected-service context | New tab preferred | Low | Kept external |
 | Discord | `https://discord.gg/` | Community support | 24/7 services and homepage context | New tab preferred | Yes | Kept external |
 | YouTube | `https://www.youtube.com/` | Live stream or public media | Homepage context | New tab preferred | Low | Kept external |

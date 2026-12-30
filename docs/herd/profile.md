@@ -21,7 +21,7 @@ Cloudron's LAMP app serves the site with Apache, which reads `public/.htaccess`.
 - The driver understands `RewriteCond %{HTTP_HOST}` (so the beta-host rule never fires locally), `$1` back-references and `%{REQUEST_URI}` in targets. Rules with other conditions are skipped.
 - The `X-Content-Type-Options` and `Referrer-Policy` headers reach PHP responses only; nginx drops them from static files.
 - `php_value` lines in `.htaccess` do nothing on Herd: keep them inside `<IfModule php_module>` for Cloudron, and put any local equivalent in `public/.user.ini`.
-- The driver sits outside `public/`, so `deploy/cloudron/deploy.ps1` never uploads it.
+- The driver sits outside `public/`, so the Cloudron deploy workflow never uploads it.
 
 ## Set up or repair
 

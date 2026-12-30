@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const APES_FALLBACK_VERSION = 'v4.1.2';
+const APES_FALLBACK_VERSION = 'v4.1.3';
 const APES_SITE_NAME = 'Association of Protecting Exotic Species CIC';
 const APES_CIC_NUMBER = '16253848';
 const APES_CONTACT_EMAIL = 'info@apes.org.uk';
@@ -2895,7 +2895,45 @@ HTML,
 </section>
 
 <section class="section-shell" id="release-list">
-  <details class="release-card" data-release-card data-tags="current changed internal-only" open id="release-v412">
+  <details class="release-card" data-release-card data-tags="current changed internal-only" open id="release-v413">
+    <summary>
+      <span class="release-version">v4.1.3</span>
+      <span class="release-date">2026-12-30</span>
+    </summary>
+    <div class="release-body">
+      <div class="pill-row">
+        <span class="pill pill-version">Version v4.1.3</span>
+        <span class="pill pill-status">Dev</span>
+        <span class="pill pill-type">Changed</span>
+      </div>
+      <h3>Summary</h3>
+      <p>Maintenance release. Published tags can now be deployed from GitHub Actions, and the four images that previously lived only on the live site are in the repository.</p>
+      <h3>Detailed changes</h3>
+      <ul class="clean-list">
+        <li>A published release tag is deployed to Cloudron from GitHub Actions.</li>
+        <li>The four previously live-only images are now stored with the website files.</li>
+      </ul>
+      <h3>Affected areas</h3>
+      <ul class="clean-list">
+        <li>Website: www.apes.org.uk</li>
+        <li>Page or route: footer version, plus the four previously live-only image URLs</li>
+        <li>Public impact: version label; the four images remain available after deploy</li>
+        <li>Internal impact: issues #43 and #31</li>
+      </ul>
+      <h3>Version decision</h3>
+      <ul class="clean-list">
+        <li>Previous version: v4.1.2</li>
+        <li>New version: v4.1.3 (Dev is carried by the milestone title)</li>
+        <li>Version type: patch</li>
+      </ul>
+      <h3>Validation</h3>
+      <ul class="clean-list">
+        <li>Checks run: site checks, PHP lint and CI on the milestone pull request; Herd preview and local image URLs</li>
+        <li>Rollback notes: deploy the previous tag with the Cloudron deploy workflow</li>
+      </ul>
+    </div>
+  </details>
+  <details class="release-card" data-release-card data-tags="changed internal-only" id="release-v412">
     <summary>
       <span class="release-version">v4.1.2</span>
       <span class="release-date">2026-11-14</span>

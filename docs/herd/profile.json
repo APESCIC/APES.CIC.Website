@@ -1,7 +1,7 @@
 {
     "project": "apes-cic-website",
     "site": "apes-cic-website.test",
-    "appUrl": "http://apes-cic-website.test",
+    "appUrl": "https://apes-cic-website.test",
     "documentRoot": "public",
     "webServer": "nginx",
     "localDriver": "LocalValetDriver.php",

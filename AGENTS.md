@@ -31,7 +31,7 @@ Laravel Herd is the only supported local stack. There is no database and no demo
 | --- | --- |
 | Clone | `C:\Users\BambieMurphy\Documents\GitHub\APES.CIC.Website` |
 | Herd site | `apes-cic-website` (linked; PHP 8.4 isolated, as on Cloudron) |
-| Preview URL | `http://apes-cic-website.test` (not secured; Browsersync proxies it) |
+| Preview URL | `https://apes-cic-website.test` (Herd HTTPS; Browsersync may proxy it) |
 | Preview command | `scripts\preview.ps1` (starts `npm run dev`) |
 | Live reload | Browsersync on `http://localhost:3104` (UI 3114), no Vite |
 | HMR port | None (Browsersync live reload on 3104) |
@@ -90,6 +90,7 @@ Shipping follows Cursor's `github-milestone-completion` and `ship-gate` skills. 
 ## Decisions and gotchas
 
 - 2026-11-14: Laravel Herd Pro is the local development stack (Bambie, [#34](https://github.com/APESCIC/APES.CIC.Website/issues/34)). `public/.htaccess` stays the single source of the rules, applied locally by `LocalValetDriver.php`.
+- 2026-12-30: Herd site `apes-cic-website` is secured. Acceptance preview is `https://apes-cic-website.test`. HTTP on that host redirects to HTTPS. The MyAPES contact-form allow-list includes `https://apes-cic-website.test`, `https://www.apes.org.uk` and `https://apes.org.uk`.
 - Herd hands static files to nginx directly, so the `X-Content-Type-Options` and `Referrer-Policy` headers only appear on PHP responses locally. Cloudron's Apache sends them on every response.
 - Optional static exports go to `dist/static-export` only; `public/` has no checked-in `index.html` route snapshots, so PHP renders every route via `index.php`.
 

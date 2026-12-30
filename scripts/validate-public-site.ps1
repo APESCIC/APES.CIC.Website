@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string] $BaseUri = "http://apes-cic-website.test"
+    [string] $BaseUri = "https://apes-cic-website.test"
 )
 
 Set-StrictMode -Version Latest

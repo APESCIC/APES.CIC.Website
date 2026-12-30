@@ -4,14 +4,14 @@ This website is served locally by Laravel Herd. The values below are in `profile
 
 | Item | Value |
 | --- | --- |
-| Site | `http://apes-cic-website.test`, the repo linked in Herd as `apes-cic-website` (`herd link`) |
+| Site | `https://apes-cic-website.test`, the repo linked in Herd as `apes-cic-website` (`herd link`, secured) |
 | Document root | `public/` (Herd serves `public/` when it exists) |
-| Web server | Herd's nginx on port 80 |
+| Web server | Herd's nginx on ports 80 and 443; HTTP redirects to HTTPS |
 | `.htaccess` | Applied by the root `LocalValetDriver.php` (see below) |
 | PHP | Herd's PHP 8.4, isolated to this site (`herd isolate 8.4`), the same version as Cloudron. Only `.php` files and routed pages go through PHP |
 | Database | None |
 | Node | Herd's Node 22 (from its nvm folder), for Browsersync only. The deployed site needs no Node |
-| Live reload | Browsersync on `http://localhost:3104` (UI on 3114), proxying the Herd site and reloading on save |
+| Live reload | Browsersync on `http://localhost:3104` (UI on 3114), proxying the Herd HTTPS site when that works; acceptance checks use `https://apes-cic-website.test` |
 
 ## Why a local driver
 

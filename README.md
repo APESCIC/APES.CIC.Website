@@ -213,7 +213,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\herd-setup.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\preview.ps1
 ```
 
-The first links your clone in Herd as `apes-cic-website` and isolates it to PHP 8.4, so Herd serves `http://apes-cic-website.test`. The second pulls the latest changes and starts Browsersync on `http://localhost:3104/`, which reloads on save. Do not rely on `file://` preview for acceptance checks. See `docs/herd/profile.md`.
+The first links your clone in Herd as `apes-cic-website` and isolates it to PHP 8.4, so Herd serves `https://apes-cic-website.test`. The second pulls the latest changes and starts Browsersync on port 3104, which reloads on save. Acceptance checks use `https://apes-cic-website.test`. Do not rely on `file://` preview for acceptance checks. See `docs/herd/profile.md`.
 
 ### 3. Optional static export for offline review or handoff
 
@@ -236,7 +236,7 @@ php scripts/check-site.php
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\validate-public-site.ps1
 ```
 
-`validate-public-site.ps1` checks routes, redirects, footers and error pages against `http://apes-cic-website.test`.
+`validate-public-site.ps1` checks routes, redirects, footers and error pages against `https://apes-cic-website.test`.
 
 ### 5. Release and deploy
 

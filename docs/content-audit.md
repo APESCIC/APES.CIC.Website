@@ -34,7 +34,7 @@
 | `/socials` | Public social and media route hub | Open APES Social or YouTube | Preserve and rebuild | External social and media channels intentionally retained | Medium |
 | `/apes-communities` | Public community route hub | Join Discord, open APES Social | Preserve and rebuild | Community platforms remain external | Medium |
 | `/staff` | Public-facing team and volunteer framing | Read about APES, Volunteer | Preserve and rebuild | Keep high-level only; do not publish personal staff data | Medium |
-| `/contact-centre` | Bridge to the main support platform | Open contact centre | Preserve and rebuild | External support tooling intentionally retained | Medium |
+| `/contact-centre` | Retired bridge page | 301 to `/contact/` | Redirect | Contact form and phone numbers now live on `/contact/` | Medium |
 | `/policies/terms-of-service` | Terms and conditions | Read policy | Preserve as-is in substance | Legal wording not substantively rewritten | High |
 | `/policies/privacy` | Public privacy guidance | Read policy | Preserve as-is in substance | Privacy wording not substantively rewritten | High |
 | `/policies/adoption-policy` | Adoption conditions | Read policy | Preserve but review | Source wording appears partially exposed or incomplete | High |

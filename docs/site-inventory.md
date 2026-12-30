@@ -35,14 +35,14 @@
 | `/socials` | Socials | Public social and media route hub | Open APES Social or YouTube | APES Social, YouTube | Rebuilt |
 | `/apes-communities` | APES communities | Public community route hub | Join Discord, open APES Social | Discord, APES Social, MyAPES | Rebuilt |
 | `/staff` | Staff and volunteers | Public-facing team and volunteer framing | Read about APES, Volunteer | None | Rebuilt |
-| `/contact-centre` | Contact centre | Bridge page to external support platform | Open contact centre | Contact centre, Help centre | Rebuilt |
+| `/contact-centre` | Contact centre | Retired bridge page | 301 to `/contact/` | None | Redirected |
 | `/policies/terms-of-service` | Terms of service | Website/service terms | Read policy | None | Rebuilt |
 | `/policies/privacy` | Privacy Policy | Public privacy guidance | Read policy | None | Rebuilt |
 | `/policies/adoption-policy` | Adoption Policy | Adoption conditions | Read policy | None | Rebuilt, source completeness review needed |
 | `/policies/re-homing-policy` | Re-Homing Policy | Re-homing conditions | Read policy | None | Rebuilt |
 | `/policies/euthanasia-policy` | Euthanasia Policy | Sensitive policy page | Read policy | None | Rebuilt, live heading issue documented |
 | `/policies/cookies` | Cookie guidance | Cookie and browser guidance | Read policy | None | Rebuilt, source wording review needed |
-| `/contact` | Contact APES | Main support route | Open contact centre | Contact centre, Help centre | Rebuilt |
+| `/contact` | Contact APES | Main support route | MyAPES form, live chat, ticket link and phone numbers | MyAPES Account, Chatwoot, Help centre | Rebuilt |
 | `/search` | Search | Public site search | Search routes and content | None | Rebuilt |
 | `/news/` | News | Main-site APES Newsroom handoff | Open APES Newsroom | APES Newsroom | Rebuilt as handoff page |
 | `/news/post/Introducing-the-new-APES-CareBase/` | Legacy APES CareBase route | Redirect to APES Newsroom successor page | Redirect only | APES Newsroom | Redirected |

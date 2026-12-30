@@ -127,7 +127,7 @@ function apes_check_http_status(string $url): int
 $routes = [];
 foreach (apes_site_data()['pages'] as $page) {
     $route = (string) ($page['route'] ?? '');
-    if ($route !== '' && $route !== '/contact-centre/') {
+    if ($route !== '') {
         $routes[] = $route;
     }
 }

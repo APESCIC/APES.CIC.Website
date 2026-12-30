@@ -36,6 +36,8 @@ function apes_internal_redirects(): array
         '/messages/' => '/messages/vol-stu-application-thank-you/',
         '/messages/volunteer-student-placement-interview-booking-links' => '/messages/vol-stu-application-thank-you/',
         '/messages/volunteer-student-placement-interview-booking-links/' => '/messages/vol-stu-application-thank-you/',
+        '/contact-centre' => '/contact/',
+        '/contact-centre/' => '/contact/',
     ];
 }
 
@@ -2807,55 +2809,6 @@ HTML,
                     ['label' => 'Opening times', 'href' => '/opening-times/'],
                 ],
             ],
-            'contact-centre' => [
-                'route' => '/contact-centre/',
-                'meta_title' => 'Contact centre | External APES support route',
-                'title' => 'Contact centre',
-                'description' => 'Bridge page for the external APES contact centre and linked support routes.',
-                'hero_kicker' => 'Support bridge',
-                'hero_title' => 'Open the APES contact centre.',
-                'hero_summary' => 'Open the external APES contact centre for tickets, live-chat support and guided access to the wider help system.',
-                'hero_actions' => [
-                    ['label' => 'Open contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true, 'variant' => 'primary'],
-                    ['label' => 'Open Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true, 'variant' => 'secondary'],
-                ],
-                'pills' => ['External support hub', 'Ticket routes', 'Knowledge base'],
-                'body_html' => <<<'HTML'
-<section class="section-shell">
-  <p>Use the external APES contact centre for general enquiries, live-chat support and the best available routing into the wider APES help system.</p>
-  <div class="card-grid card-grid-two">
-    <article class="info-card">
-      <h3>Open a ticket</h3>
-      <p>The live contact-centre page routes visitors to ticket flows for APES CIC, Shelter &amp; Rescue, Pet Care Clinic, Pet Shop, legal, marketing, public relations, MyAPES support and reception.</p>
-    </article>
-    <article class="info-card">
-      <h3>Call or self-serve</h3>
-      <p>The live page also offers phone routes for different APES services and links to knowledgebase content for people who prefer self-serve support.</p>
-    </article>
-  </div>
-</section>
-<section class="section-shell">
-  <div class="card-grid card-grid-three">
-    <article class="info-card">
-      <h3>Main APES CIC line</h3>
-      <p>01744 374 015</p>
-    </article>
-    <article class="info-card">
-      <h3>Shelter &amp; Rescue line</h3>
-      <p>0300 302 0227</p>
-    </article>
-    <article class="info-card">
-      <h3>Pet Care Clinic line</h3>
-      <p>0300 302 0228</p>
-    </article>
-  </div>
-</section>
-HTML,
-                'related_links' => [
-                    ['label' => 'Contact APES', 'href' => '/contact/'],
-                    ['label' => 'Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true],
-                ],
-            ],
             'search' => [
                 'route' => '/search/',
                 'meta_title' => 'Search the APES CIC website | Services, policies and support routes',
@@ -4670,10 +4623,6 @@ function apes_gecko_guide_for_page(string $pageKey): array
             'body' => 'Use the form, live chat, ticket link or the labelled phone numbers on this page. Help Centre articles stay available if you want to look something up first.',
             'href' => 'https://help.apes.org.uk/',
         ],
-        'contact-centre' => [
-            'body' => 'The contact page now holds the form, live chat and phone numbers.',
-            'href' => '/contact/',
-        ],
         'search' => [
             'body' => 'Search works best with a short term such as donate, volunteer or policy. The Services hub is a good next step if you are still choosing a route.',
             'href' => '/services/',
@@ -4752,7 +4701,6 @@ function apes_breadcrumb_section(string $section): array
         'services' => ['label' => 'Services', 'href' => '/services/'],
         'donating' => ['label' => 'Support APES', 'href' => '/donate/'],
         'about-us' => ['label' => 'About APES', 'href' => '/about-us/'],
-        'contact-centre' => ['label' => 'Contact centre', 'href' => '/contact-centre/'],
         'change-log-hub' => ['label' => 'Change Log Hub', 'href' => '/change-log-hub/'],
         'messages' => ['label' => 'Volunteer and placements', 'href' => '/volunteer/'],
         default => ['label' => ucwords(str_replace('-', ' ', $section))],

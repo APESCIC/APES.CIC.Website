@@ -141,6 +141,7 @@ The exact structure may vary by framework, but the repository should stay easy t
 │   ├── accessibility/
 │   ├── architecture/
 │   ├── brand/
+│   ├── public-assets.md
 │   ├── compliance/
 │   └── decisions/
 ├── public/
@@ -455,7 +456,7 @@ Recommended documents:
 | Document | Purpose |
 |---|---|
 | `docs/architecture/overview.md` | System overview, major services and integration points. |
-| `docs/brand/theme-guide.md` | APES Habitat theme, logo usage, colour tokens and component rules. |
+| `docs/public-assets.md` | Public logo, mascot, hero and favicon slots, dimensions and fallbacks. |
 | `docs/accessibility/checklist.md` | Accessibility testing workflow and acceptance checks. |
 | `docs/compliance/data-protection.md` | Data handling, privacy and retention notes. |
 | `docs/compliance/public-content-review.md` | Review workflow for legal, welfare, safeguarding, donation and policy wording. |

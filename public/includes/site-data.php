@@ -7,6 +7,12 @@ const APES_CIC_NUMBER = '16253848';
 const APES_CONTACT_EMAIL = 'info@apes.org.uk';
 const APES_CONTACT_PHONE = '01744 374 015';
 const APES_CONTACT_PHONE_TEL = '01744374015';
+const APES_SHELTER_PHONE = '0300 302 0227';
+const APES_SHELTER_PHONE_TEL = '03003020227';
+const APES_CLINIC_PHONE = '0300 302 0228';
+const APES_CLINIC_PHONE_TEL = '03003020228';
+const APES_MYAPES_CONTACT_EMAIL = 'apes@myapes.me.uk';
+const APES_MYAPES_CONTACT_EMAIL_ENABLED = false;
 const APES_POSTAL_ADDRESS_DISPLAY = '40 Morris Street, St Helens, Merseyside, WA9 3EN';
 const APES_PRIMARY_DOMAIN = 'https://www.apes.org.uk';
 const APES_NEWSROOM_URL = 'https://www.apesnews.org.uk/';
@@ -242,11 +248,58 @@ function apes_render_contact_email_link(string $class = ''): string
 
 function apes_render_contact_phone_link(string $class = ''): string
 {
-    $display = htmlspecialchars(APES_CONTACT_PHONE, ENT_QUOTES);
-    $tel = htmlspecialchars(APES_CONTACT_PHONE_TEL, ENT_QUOTES);
+    return apes_render_tel_link(APES_CONTACT_PHONE, APES_CONTACT_PHONE_TEL, $class);
+}
+
+function apes_render_tel_link(string $display, string $tel, string $class = ''): string
+{
+    $displayAttr = htmlspecialchars($display, ENT_QUOTES);
+    $telAttr = htmlspecialchars($tel, ENT_QUOTES);
     $classAttr = $class === '' ? '' : ' class="' . htmlspecialchars($class, ENT_QUOTES) . '"';
 
-    return '<a' . $classAttr . ' href="tel:' . $tel . '">' . $display . '</a>';
+    return '<a' . $classAttr . ' href="tel:' . $telAttr . '">' . $displayAttr . '</a>';
+}
+
+function apes_myapes_contact_email_enabled(): bool
+{
+    return APES_MYAPES_CONTACT_EMAIL_ENABLED;
+}
+
+function apes_render_myapes_contact_email_link(string $class = ''): string
+{
+    if (!apes_myapes_contact_email_enabled()) {
+        return '';
+    }
+
+    $email = htmlspecialchars(APES_MYAPES_CONTACT_EMAIL, ENT_QUOTES);
+    $classAttr = $class === '' ? '' : ' class="' . htmlspecialchars($class, ENT_QUOTES) . '"';
+
+    return '<a' . $classAttr . ' href="mailto:' . $email . '" rel="nofollow">' . $email . '</a>';
+}
+
+function apes_contact_optional_email_html(): string
+{
+    if (!apes_myapes_contact_email_enabled()) {
+        return '';
+    }
+
+    return '<p>You can also use the form or email us at ' . apes_render_myapes_contact_email_link() . '.</p>';
+}
+
+function apes_contact_noscript_html(): string
+{
+    $ticket = '<a href="https://myaccount.myapes.me.uk/open-a-ticket">Open a ticket | MyAPES Account</a>';
+    $email = apes_myapes_contact_email_enabled()
+        ? ' You can also email ' . apes_render_myapes_contact_email_link() . '.'
+        : '';
+
+    return '<noscript class="note-panel"><p>The contact form and live chat need JavaScript. Use '
+        . $ticket
+        . ' or write to APES at '
+        . htmlspecialchars(APES_POSTAL_ADDRESS_DISPLAY, ENT_QUOTES)
+        . '.'
+        . $email
+        . '</p></noscript>';
 }
 
 function apes_version(): string
@@ -2683,68 +2736,54 @@ HTML,
             ],
             'contact' => [
                 'route' => '/contact/',
-                'meta_title' => 'Contact APES | Find support and contact routes',
+                'meta_title' => 'Contact APES | Form, live chat and phone numbers',
                 'title' => 'Contact APES',
-                'description' => 'Contact APES through the public contact centre, telephone, address and connected support routes.',
+                'description' => 'Contact APES with the MyAPES form, live chat, ticket link, phone numbers and postal address. Help Centre articles remain available for self-serve help.',
                 'hero_kicker' => 'Contact and support',
-                'hero_title' => 'Use the best APES route for help, support and enquiries.',
-                'hero_summary' => 'Use the APES contact centre, help resources, phone number or postal details to reach the right support route quickly.',
+                'hero_title' => 'Send a message, start live chat or call APES.',
+                'hero_summary' => 'Use the MyAPES contact form, live chat or the main, Shelter and Clinic phone numbers. Help Centre articles stay available if you want to look something up first.',
                 'hero_actions' => [
-                    ['label' => 'Open contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true, 'variant' => 'primary'],
-                    ['label' => 'Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true, 'variant' => 'secondary'],
+                    ['label' => 'Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true, 'variant' => 'primary'],
+                    ['label' => 'Opening times', 'href' => '/opening-times/', 'variant' => 'secondary'],
                 ],
-                'pills' => ['Contact centre', 'Phone and email', 'Support hub'],
+                'pills' => ['MyAPES form', 'Live chat', 'Phone numbers'],
                 'body_html' => <<<'HTML'
 <section class="section-shell">
   <div class="note-panel">
     <h2>Send a message to APES</h2>
     <p>Use the MyAPES contact form below. APES uses this route for public enquiries.</p>
+    [[CONTACT_OPTIONAL_EMAIL]]
     [[MYAPES_CONTACT_FORM]]
+    <div class="action-row">
+      <button class="button button-secondary" type="button" data-live-chat-open>Open live chat</button>
+      <a class="button button-secondary" href="https://myaccount.myapes.me.uk/open-a-ticket">Open a ticket | MyAPES Account</a>
+    </div>
+    [[CONTACT_NOSCRIPT]]
   </div>
 </section>
 
 <section class="section-shell split-panel">
   <div class="note-panel">
-    <h2>Best contact route</h2>
-    <p>Please use the live chat or contact centre where possible. The public site describes these as the best ways to contact APES.</p>
-    <p><a class="text-link" href="https://contact.apes.org.uk/" target="_blank" rel="noreferrer">Contact APES via the contact centre</a></p>
+    <h2>Phone numbers</h2>
+    <p>Call the team that matches your enquiry. The main APES CIC number is listed first.</p>
+    [[CONTACT_PHONE_LINKS]]
   </div>
   <div class="note-panel">
-    <h2>Direct details</h2>
-    <ul class="clean-list">
-      <li>Email: <a href="mailto:info@apes.org.uk" rel="nofollow">info@apes.org.uk</a></li>
-      <li>Phone: 01744 374 015</li>
-      <li>Address: 40 Morris Street, St Helens, Merseyside, WA9 3EN</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section-shell">
-  <div class="card-grid card-grid-three">
-    <article class="info-card">
-      <h3>Working hours</h3>
-      <p>Weekdays and weekends are publicly listed as 10:00 AM to 5:00 PM, matching the canonical opening-times route.</p>
-    </article>
-    <article class="info-card">
-      <h3>Important links</h3>
-      <p>Donate, volunteer and connected services remain visible from this page because it acts as a support hub in the live site.</p>
-    </article>
-    <article class="info-card">
-      <h3>Connected platforms</h3>
-      <p>MyAPES, members area, public resources and APES Social remain external journeys rather than local rebuild features.</p>
-    </article>
+    <h2>Postal address</h2>
+    <p>40 Morris Street, St Helens, Merseyside, WA9 3EN</p>
+    <p>Help Centre articles remain available as self-serve help: <a class="text-link" href="https://help.apes.org.uk/" target="_blank" rel="noopener noreferrer">Help Centre</a>.</p>
   </div>
 </section>
 
 <section class="note-panel">
   <h2>Visit and access note</h2>
-  <p>If you need to attend in person, check opening times and visit guidance first. Use the contact centre or direct contact route to confirm appointment-based attendance where needed rather than assuming immediate on-site availability.</p>
+  <p>If you need to attend in person, check opening times and visit guidance first. Use the contact form, live chat or a phone number to confirm appointment-based attendance where needed rather than assuming immediate on-site availability.</p>
 </section>
 HTML,
                 'related_links' => [
-                    ['label' => 'Contact centre', 'href' => 'https://contact.apes.org.uk/', 'external' => true],
                     ['label' => 'Help centre', 'href' => 'https://help.apes.org.uk/', 'external' => true],
                     ['label' => 'MyAPES', 'href' => 'https://www.myapes.me.uk/', 'external' => true],
+                    ['label' => 'Opening times', 'href' => '/opening-times/'],
                 ],
             ],
             'contact-centre' => [

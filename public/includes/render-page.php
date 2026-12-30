@@ -417,6 +417,22 @@ if (!function_exists('apes_current_page')) {
             $replacements['[[MYAPES_CONTACT_FORM]]'] = apes_myapes_contact_form_html();
         }
 
+        if (str_contains($bodyHtml, '[[CONTACT_OPTIONAL_EMAIL]]')) {
+            $replacements['[[CONTACT_OPTIONAL_EMAIL]]'] = apes_contact_optional_email_html();
+        }
+
+        if (str_contains($bodyHtml, '[[CONTACT_NOSCRIPT]]')) {
+            $replacements['[[CONTACT_NOSCRIPT]]'] = apes_contact_noscript_html();
+        }
+
+        if (str_contains($bodyHtml, '[[CONTACT_PHONE_LINKS]]')) {
+            $replacements['[[CONTACT_PHONE_LINKS]]'] = '<ul class="clean-list">'
+                . '<li>APES CIC: ' . apes_render_contact_phone_link() . '</li>'
+                . '<li>Shelter &amp; Rescue: ' . apes_render_tel_link(APES_SHELTER_PHONE, APES_SHELTER_PHONE_TEL) . '</li>'
+                . '<li>Pet Care Clinic: ' . apes_render_tel_link(APES_CLINIC_PHONE, APES_CLINIC_PHONE_TEL) . '</li>'
+                . '</ul>';
+        }
+
         if (preg_match_all('/\[\[FEATURE_MEDIA:([a-z0-9\-]+)\]\]/i', $bodyHtml, $matches)) {
             foreach (array_unique($matches[1]) as $featureKey) {
                 $feature = $site['feature_sections'][$featureKey] ?? null;
@@ -711,9 +727,9 @@ if ($breadcrumb_schema !== null) {
           </div>
           <div class="mini-panel">
             <p class="eyebrow">Need help?</p>
-            <p>Use the APES contact centre or Help Centre if you are unsure which route fits your situation best.</p>
+            <p>Use the APES contact page or Help Centre if you are unsure which route fits your situation best.</p>
             <div class="action-stack">
-                <a class="button button-secondary" href="https://contact.apes.org.uk/" target="_blank" rel="noopener noreferrer">Contact centre</a>
+                <a class="button button-secondary" href="/contact/">Contact APES</a>
                 <a class="button button-secondary" href="https://help.apes.org.uk/" target="_blank" rel="noopener noreferrer">Help Centre</a>
             </div>
           </div>

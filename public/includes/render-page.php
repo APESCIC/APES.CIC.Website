@@ -387,6 +387,14 @@ if (!function_exists('apes_current_page')) {
         return (string) ob_get_clean();
     }
 
+    function apes_myapes_contact_form_html(): string
+    {
+        ob_start();
+        require __DIR__ . '/myapes-contact-form.php';
+
+        return (string) ob_get_clean();
+    }
+
     function apes_render_page_body(string $bodyHtml, array $site, array $page): string
     {
         $replacements = [
@@ -404,6 +412,10 @@ if (!function_exists('apes_current_page')) {
             '[[SOCIAL_COMMUNITY_GRID]]' => apes_render_social_cards(apes_social_links_for_placement($site['social_profiles'] ?? [], 'socials-community')),
             '[[APPLICATION_THANK_YOU_CONTENT]]' => apes_application_thank_you_content_html(),
         ];
+
+        if (str_contains($bodyHtml, '[[MYAPES_CONTACT_FORM]]')) {
+            $replacements['[[MYAPES_CONTACT_FORM]]'] = apes_myapes_contact_form_html();
+        }
 
         if (preg_match_all('/\[\[FEATURE_MEDIA:([a-z0-9\-]+)\]\]/i', $bodyHtml, $matches)) {
             foreach (array_unique($matches[1]) as $featureKey) {

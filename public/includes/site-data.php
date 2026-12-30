@@ -2695,6 +2695,14 @@ HTML,
                 ],
                 'pills' => ['Contact centre', 'Phone and email', 'Support hub'],
                 'body_html' => <<<'HTML'
+<section class="section-shell">
+  <div class="note-panel">
+    <h2>Send a message to APES</h2>
+    <p>Use the MyAPES contact form below. APES uses this route for public enquiries.</p>
+    [[MYAPES_CONTACT_FORM]]
+  </div>
+</section>
+
 <section class="section-shell split-panel">
   <div class="note-panel">
     <h2>Best contact route</h2>

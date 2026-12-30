@@ -91,6 +91,7 @@ Shipping follows Cursor's `github-milestone-completion` and `ship-gate` skills. 
 
 - 2026-11-14: Laravel Herd Pro is the local development stack (Bambie, [#34](https://github.com/APESCIC/APES.CIC.Website/issues/34)). `public/.htaccess` stays the single source of the rules, applied locally by `LocalValetDriver.php`.
 - 2026-12-30: Herd site `apes-cic-website` is secured. Acceptance preview is `https://apes-cic-website.test`. HTTP on that host redirects to HTTPS. The MyAPES contact-form allow-list includes `https://apes-cic-website.test`, `https://www.apes.org.uk` and `https://apes.org.uk`.
+- `LocalValetDriver.php` builds redirect `Location` headers with the current request scheme, so HTTPS preview redirects stay on `https://apes-cic-website.test`.
 - Herd hands static files to nginx directly, so the `X-Content-Type-Options` and `Referrer-Policy` headers only appear on PHP responses locally. Cloudron's Apache sends them on every response.
 - Optional static exports go to `dist/static-export` only; `public/` has no checked-in `index.html` route snapshots, so PHP renders every route via `index.php`.
 

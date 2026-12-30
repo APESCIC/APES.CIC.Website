@@ -122,7 +122,12 @@ class LocalValetDriver extends BasicWithPublicValetDriver
             return $target;
         }
 
-        return 'http://'.$_SERVER['HTTP_HOST'].'/'.ltrim($target, '/');
+        $https = (! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || ((string) ($_SERVER['SERVER_PORT'] ?? '') === '443')
+            || (strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
+        $scheme = $https ? 'https' : 'http';
+
+        return $scheme.'://'.$_SERVER['HTTP_HOST'].'/'.ltrim($target, '/');
     }
 
     private function sendHeaders(): void
